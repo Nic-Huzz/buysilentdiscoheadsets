@@ -362,8 +362,8 @@ document.addEventListener('DOMContentLoaded', function() {
   const packageForm = document.getElementById('package-form');
 
   // Pricing (USD)
-  const HEADSET_PRICE = 39;
-  const TRANSMITTER_PRICE = 169;
+  const HEADSET_PRICE = 45;
+  const TRANSMITTER_PRICE = 179;
 
   // Function to update price summary
   function updatePrice() {
