@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silent Disco Headphones - Product Specifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #ffffff; color: #1a1a2e; }
+
+    .sheet {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 2.5rem;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 3px solid #5e17eb;
+    }
+    .header h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1a1a2e;
+    }
+    .header .tagline {
+      font-size: 0.85rem;
+      color: #666;
+      font-weight: 500;
+    }
+    .header .brand {
+      text-align: right;
+    }
+    .header .brand .url {
+      font-size: 0.8rem;
+      color: #5e17eb;
+      font-weight: 600;
+    }
+
+    /* Hero */
+    .hero-row {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      align-items: center;
+    }
+    .hero-image {
+      flex: 0 0 280px;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 16px;
+    }
+    .hero-image .placeholder {
+      width: 280px;
+      height: 280px;
+      background: linear-gradient(135deg, #4a0ea8, #5e17eb, #7c3aed);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .hero-highlights {
+      flex: 1;
+    }
+    .hero-highlights h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1a1a2e;
+    }
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .highlight-item {
+      background: #f8f7ff;
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid #5e17eb;
+    }
+    .highlight-item .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+      font-weight: 600;
+    }
+    .highlight-item .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
+
+    /* Specs Table */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+    .specs-table tr {
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .specs-table tr:last-child {
+      border-bottom: none;
+    }
+    .specs-table td {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    .specs-table td:first-child {
+      font-weight: 600;
+      color: #555;
+      width: 40%;
+    }
+    .specs-table td:last-child {
+      color: #1a1a2e;
+      font-weight: 500;
+    }
+    .specs-table tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .feature-card {
+      text-align: center;
+      padding: 1.25rem 1rem;
+      background: #f8f7ff;
+      border-radius: 12px;
+    }
+    .feature-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card .title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.25rem;
+    }
+    .feature-card .desc {
+      font-size: 0.75rem;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    /* Customisation */
+    .custom-section {
+      background: linear-gradient(135deg, #4a0ea8, #5e17eb);
+      color: white;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .custom-section h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .custom-section p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+    .custom-badges {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .custom-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 9999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .sheet-footer {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 2px solid #f0f0f0;
+    }
+    .sheet-footer .cta {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #5e17eb;
+      margin-bottom: 0.25rem;
+    }
+    .sheet-footer .contact {
+      font-size: 0.8rem;
+      color: #888;
+    }
+    .sheet-footer .warranty {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background: #f8f7ff;
+      border-radius: 9999px;
+      padding: 0.4rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5e17eb;
+    }
+
+    @media print {
+      body { background: white; }
+      .sheet { padding: 1.5rem; }
+      .custom-section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-row { flex-direction: column; }
+      .hero-image { flex: none; }
+      .highlight-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .custom-badges { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>Silent Disco Headphones</h1>
+        <p class="tagline">Professional RF Wireless Headphones for Facilitators</p>
+      </div>
+      <div class="brand">
+        <p class="url">buysilentdiscoheadphones.com</p>
+      </div>
+    </div>
+
+    <!-- Hero Row -->
+    <div class="hero-row">
+      <div class="hero-image">
+        <img src="images/equipment-headset.webp" alt="Silent Disco Headphone with custom logo" style="width:280px; height:280px; object-fit:contain; border-radius:16px; background:#f8f7ff;">
+      </div>
+      <div class="hero-highlights">
+        <h2>Key Specifications</h2>
+        <div class="highlight-grid">
+          <div class="highlight-item">
+            <div class="label">Range</div>
+            <div class="value">250m</div>
+          </div>
+          <div class="highlight-item">
+            <div class="label">Battery Life</div>
+            <div class="value">10+ hours</div>
+          </div>
+          <div class="highlight-item">
+            <div class="label">Channels</div>
+            <div class="value">3+</div>
+          </div>
+          <div class="highlight-item">
+            <div class="label">Charge Time</div>
+            <div class="value">2-2.5 hours</div>
+          </div>
+          <div class="highlight-item">
+            <div class="label">Weight</div>
+            <div class="value">Lightweight</div>
+          </div>
+          <div class="highlight-item">
+            <div class="label">Price</div>
+            <div class="value">From $45</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="icon">📡</div>
+        <div class="title">RF, Not Bluetooth</div>
+        <div class="desc">No dropouts, no lag, no sync issues. Unlimited headsets per transmitter.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎧</div>
+        <div class="title">On-Ear Design</div>
+        <div class="desc">Noise-isolating padded cups. Comfortable for 2+ hour sessions without fatigue.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🔋</div>
+        <div class="title">All-Day Battery</div>
+        <div class="desc">10+ hours on a single charge. Auto power-save after 10 minutes of no signal.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🌈</div>
+        <div class="title">Custom LED Colours</div>
+        <div class="desc">20+ colour options. Choose colours that match your brand. Only available from us.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🎨</div>
+        <div class="title">Custom Logo</div>
+        <div class="desc">Your logo printed on the side panel. Included free with orders of 20+.</div>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📦</div>
+        <div class="title">Foldable</div>
+        <div class="desc">Compact foldable construction. Easy to store, transport, and set up anywhere.</div>
+      </div>
+    </div>
+
+    <!-- Full Specs -->
+    <h3 class="section-title">Full Technical Specifications</h3>
+    <table class="specs-table">
+      <tr><td>Signal Type</td><td>FM / UHF (Radio Frequency)</td></tr>
+      <tr><td>Sound</td><td>Stereo Hi-Fi</td></tr>
+      <tr><td>Driver Size</td><td>40mm full-range</td></tr>
+      <tr><td>Frequency Response</td><td>20Hz - 20kHz</td></tr>
+      <tr><td>Operating Range</td><td>Up to 250 metres</td></tr>
+      <tr><td>Channels</td><td>3 or more channels of audio</td></tr>
+      <tr><td>Battery Life</td><td>Up to 10 hours</td></tr>
+      <tr><td>Charge Time</td><td>2 - 2.5 hours</td></tr>
+      <tr><td>Battery</td><td>600mAh 3.7V Lithium Ion (rechargeable)</td></tr>
+      <tr><td>Charging</td><td>DC 5V / 1A</td></tr>
+      <tr><td>Signal-to-Noise Ratio</td><td>> 75 dB</td></tr>
+      <tr><td>Construction</td><td>Foldable, on-ear</td></tr>
+      <tr><td>LED Indicators</td><td>Channel-synced with 20+ custom colour options</td></tr>
+      <tr><td>Connectivity</td><td>RF wireless via transmitter</td></tr>
+      <tr><td>Auto Power Save</td><td>After 10 minutes of no signal</td></tr>
+      <tr><td>Available Frequencies</td><td>USA, Europe, UK, Canada, Australia</td></tr>
+      <tr><td>Warranty</td><td>1 year (full replacement of faulty units)</td></tr>
+    </table>
+
+    <!-- Customisation -->
+    <div class="custom-section">
+      <h3>Customisation - Included at No Extra Cost (20+ units)</h3>
+      <p>Your logo printed on the side panel of every headphone. Choose from 20+ custom LED colours to match your brand. No other supplier offers custom LED colours. No extra delivery time.</p>
+      <div class="custom-badges">
+        <span class="custom-badge">Custom Logo</span>
+        <span class="custom-badge">Custom LED Colours</span>
+        <span class="custom-badge">No Extra Cost</span>
+        <span class="custom-badge">No Extra Wait</span>
+      </div>
+    </div>
+
+    <!-- What's Included -->
+    <h3 class="section-title">What's Included With Every Order</h3>
+    <table class="specs-table">
+      <tr><td>Headphones</td><td>Your chosen quantity (+ 2 free with any order)</td></tr>
+      <tr><td>Transmitter</td><td>$179 each - broadcasts to unlimited headsets</td></tr>
+      <tr><td>Charging Cable</td><td>$19 - USB charging cable</td></tr>
+      <tr><td>Scale App</td><td>Free - playbook for filling events without paid ads</td></tr>
+      <tr><td>Shipping</td><td>Free on orders of 20+ headsets at $45 tier</td></tr>
+      <tr><td>Delivery</td><td>Air DDP (door to door, customs included), 8-10 days after production</td></tr>
+    </table>
+
+    <!-- Footer -->
+    <div class="sheet-footer">
+      <p class="cta">Get a quote at buysilentdiscoheadphones.com</p>
+      <p class="contact">Reply to any email or WhatsApp for a custom quote within 24 hours</p>
+      <span class="warranty">1-Year Warranty on Every Order</span>
+    </div>
+
+  </div>
+</body>
+</html>
