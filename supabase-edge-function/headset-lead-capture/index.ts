@@ -108,7 +108,7 @@ Deno.serve(async (req: Request) => {
     // Check if contact exists
     const { data: existing } = await supabase
       .from('external_contacts')
-      .select('id, tags, metadata')
+      .select('id, tags, metadata, source')
       .eq('email', cleanEmail)
       .single()
 
@@ -121,9 +121,17 @@ Deno.serve(async (req: Request) => {
         ? { ...(existing.metadata || {}), ...metadata, last_activity: new Date().toISOString() }
         : existing.metadata || {}
 
+      const updateFields: Record<string, unknown> = { tags: updatedTags, metadata: mergedMetadata }
+
+      // If source is still the default, upgrade to the real UTM source
+      const newSource = metadata?.utm?.utm_source
+      if (newSource && (!existing.source || existing.source === 'headset-sales')) {
+        updateFields.source = newSource
+      }
+
       const { error } = await supabase
         .from('external_contacts')
-        .update({ tags: updatedTags, metadata: mergedMetadata })
+        .update(updateFields)
         .eq('id', existing.id)
       if (error) throw error
       contactId = existing.id
