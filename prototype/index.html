@@ -20,6 +20,22 @@
   function generateEventId() {
     return Date.now() + '_' + Math.random().toString(36).substr(2, 9);
   }
+  // Persist UTMs in sessionStorage on page load so they survive anchor clicks and scrolls
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
+      var val = params.get(k);
+      if (val) sessionStorage.setItem(k, val);
+    });
+  })();
+  function getStoredUtms() {
+    var utms = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
+      var val = sessionStorage.getItem(k);
+      if (val) utms[k] = val;
+    });
+    return utms;
+  }
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2258374091587901&ev=PageView&noscript=1"/></noscript>
 
@@ -1124,11 +1140,7 @@ function validateEmail(email) {
             var training = trainingEl ? trainingEl.value : null;
             var total = document.getElementById('estimated-total').value;
 
-            var params = new URLSearchParams(window.location.search);
-            var utms = {};
-            ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
-              if (params.get(k)) utms[k] = params.get(k);
-            });
+            var utms = getStoredUtms();
 
             var totalNum = parseInt(total.replace(/[^0-9]/g, '')) || 0;
 
@@ -1733,11 +1745,7 @@ function validateEmail(email) {
       }
       popupInput.setCustomValidity('');
       var email = popupInput.value.trim();
-      var params = new URLSearchParams(window.location.search);
-      var utms = {};
-      ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
-        if (params.get(k)) utms[k] = params.get(k);
-      });
+      var utms = getStoredUtms();
       // Submit to lead capture API
       var popupEventId = generateEventId();
       var popupMetaCookies = getMetaCookies();
@@ -1810,11 +1818,7 @@ function validateEmail(email) {
 
         var quoteEventId = generateEventId();
         var quoteCookies = getMetaCookies();
-        var params = new URLSearchParams(window.location.search);
-        var utms = {};
-        ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
-          if (params.get(k)) utms[k] = params.get(k);
-        });
+        var utms = getStoredUtms();
 
         fetch('https://qlwfcfypnoptsocdpxuv.supabase.co/functions/v1/headset-lead-capture', {
           method: 'POST',
@@ -1897,11 +1901,7 @@ function validateEmail(email) {
     }
     email = email.trim();
 
-    var params = new URLSearchParams(window.location.search);
-    var utms = {};
-    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
-      if (params.get(k)) utms[k] = params.get(k);
-    });
+    var utms = getStoredUtms();
     var playlistEventId = generateEventId();
     var playlistMetaCookies = getMetaCookies();
     var playlistMeta = { event_id: playlistEventId, fbp: playlistMetaCookies.fbp || null, fbc: playlistMetaCookies.fbc || null };
