@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoice INV-2611-001 - Buy Silent Disco Headphones</title>
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .invoice {
+    width: 100%;
+    max-width: 740px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #5e17eb 0%, #7c3aed 60%, #8b5cf6 100%);
+    padding: 32px 40px 28px;
+    color: #fff;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+
+  .invoice-badge {
+    text-align: right;
+  }
+
+  .invoice-badge h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .invoice-badge .inv-num {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .header-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 24px;
+  }
+
+  .header-meta .meta-block label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+
+  .header-meta .meta-block p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.95);
+    line-height: 1.5;
+  }
+
+  .status-paid {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 100px;
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Body */
+  .body {
+    padding: 28px 40px 32px;
+  }
+
+  /* Table */
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+  }
+
+  .items-table thead th {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #86868b;
+    text-align: left;
+    padding: 0 0 12px;
+    border-bottom: 2px solid #f0f0f2;
+    font-weight: 700;
+  }
+
+  .items-table thead th:last-child,
+  .items-table thead th:nth-child(3) {
+    text-align: right;
+  }
+
+  .items-table thead th:nth-child(2) {
+    text-align: center;
+  }
+
+  .items-table tbody td {
+    padding: 9px 0;
+    font-size: 13px;
+    color: #1d1d1f;
+    border-bottom: 1px solid #f5f5f7;
+  }
+
+  .items-table tbody td:nth-child(2) {
+    text-align: center;
+    color: #86868b;
+  }
+
+  .items-table tbody td:nth-child(3),
+  .items-table tbody td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .items-table tbody tr.free-item td {
+    color: #86868b;
+  }
+
+  .items-table tbody tr.free-item td:last-child {
+    color: #16a34a;
+    font-weight: 600;
+  }
+
+  /* Total */
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    margin-top: 2px;
+    border-top: 2px solid #5e17eb;
+  }
+
+  .total-row .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #86868b;
+    font-weight: 700;
+  }
+
+  .total-row .amount {
+    font-size: 24px;
+    font-weight: 800;
+    color: #5e17eb;
+  }
+
+  /* Payment details */
+  .payment-details {
+    background: #f9f8fc;
+    border: 1px solid rgba(94,23,235,0.1);
+    border-radius: 14px;
+    padding: 20px 28px;
+    margin-top: 20px;
+  }
+
+  .payment-details h3 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #5e17eb;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .bank-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+  }
+
+  .bank-field label {
+    display: block;
+    font-size: 11px;
+    color: #86868b;
+    margin-bottom: 2px;
+  }
+
+  .bank-field p {
+    font-size: 14px;
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+
+  .bank-field.full {
+    grid-column: 1 / -1;
+  }
+
+  /* Notes */
+  .notes {
+    margin-top: 16px;
+    padding: 16px 0 0;
+    border-top: 1px solid #f0f0f2;
+  }
+
+  .notes h3 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #86868b;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .notes p {
+    font-size: 13px;
+    color: #86868b;
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 14px 40px;
+    border-top: 1px solid #f0f0f2;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: #86868b;
+  }
+
+  .footer a {
+    color: #5e17eb;
+    text-decoration: none;
+  }
+
+  /* Print */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .invoice {
+      box-shadow: none;
+      border-radius: 0;
+      max-width: 100%;
+    }
+    @page { margin: 1cm; size: A4; }
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 32px 24px; }
+    .body { padding: 28px 24px 36px; }
+    .header-meta { flex-direction: column; gap: 16px; }
+    .bank-grid { grid-template-columns: 1fr; }
+    .total-row .amount { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="invoice">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Buy Silent Disco Headphones</h1>
+        <p>PT Tropic Sip Bali - NPWP: 1000 0000 0787 7772</p>
+      </div>
+      <div class="invoice-badge">
+        <h2>Invoice</h2>
+        <p class="inv-num">INV-2611-001</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div class="meta-block">
+        <label>Bill To</label>
+        <p>Alex<br>Living Balance<br>United Kingdom</p>
+      </div>
+      <div class="meta-block">
+        <label>Invoice Date</label>
+        <p>27 November 2026</p>
+      </div>
+      <div class="meta-block">
+        <label>Status</label>
+        <p><span class="status-paid">Paid</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Premium Silent Disco Headphones</td>
+          <td>20</td>
+          <td>£36.00</td>
+          <td>£720.00</td>
+        </tr>
+        <tr class="free-item">
+          <td>Premium Silent Disco Headphones (Promo)</td>
+          <td>2</td>
+          <td>-</td>
+          <td>Free</td>
+        </tr>
+        <tr>
+          <td>Professional RF Transmitter</td>
+          <td>1</td>
+          <td>£135.00</td>
+          <td>£135.00</td>
+        </tr>
+        <tr>
+          <td>Charging Cable</td>
+          <td>1</td>
+          <td>£15.00</td>
+          <td>£15.00</td>
+        </tr>
+        <tr class="free-item">
+          <td>1-Year Warranty</td>
+          <td>1</td>
+          <td>-</td>
+          <td>Included</td>
+        </tr>
+        <tr class="free-item">
+          <td>Shipping to United Kingdom (Air DDP)</td>
+          <td>1</td>
+          <td>-</td>
+          <td>Free</td>
+        </tr>
+        <tr class="free-item">
+          <td>Custom Light Colours</td>
+          <td>1</td>
+          <td>-</td>
+          <td>Included</td>
+        </tr>
+        <tr class="free-item">
+          <td>Custom Logo on Headphones</td>
+          <td>1</td>
+          <td>-</td>
+          <td>Free</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total-row">
+      <span class="label">Total</span>
+      <span class="amount">£869.00</span>
+    </div>
+
+    <!-- Payment Details -->
+    <div class="payment-details">
+      <h3>Payment Details - European Bank Transfer (SEPA)</h3>
+      <div class="bank-grid">
+        <div class="bank-field">
+          <label>Account Name</label>
+          <p>Nicholas Chusak Hurrell</p>
+        </div>
+        <div class="bank-field">
+          <label>IBAN</label>
+          <p>BE91 9676 7810 8976</p>
+        </div>
+        <div class="bank-field">
+          <label>Swift / BIC</label>
+          <p>TRWIBEB1XXX</p>
+        </div>
+        <div class="bank-field">
+          <label>Bank</label>
+          <p>Wise (Brussels, Belgium)</p>
+        </div>
+        <div class="bank-field full">
+          <label>Reference</label>
+          <p>Alex - Living Balance</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p style="margin-bottom:4px;">22 headphones total (20 paid + 2 promo). Shipping via air DDP, all duties included. 3 months Scale App included.</p>
+    <p><a href="https://buysilentdiscoheadphones.com">buysilentdiscoheadphones.com</a> - Premium wireless headsets for events worldwide</p>
+  </div>
+
+</div>
+
+</body>
+</html>

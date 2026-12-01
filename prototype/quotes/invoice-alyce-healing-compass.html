@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoice NH-2608-001 - Nic Huzz</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .invoice {
+    width: 100%;
+    max-width: 740px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 32px 40px 28px;
+    color: #fff;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .brand p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+
+  .invoice-badge {
+    text-align: right;
+  }
+
+  .invoice-badge h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .invoice-badge .inv-num {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .header-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 24px;
+  }
+
+  .header-meta .meta-block label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+  }
+
+  .header-meta .meta-block p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.95);
+    line-height: 1.5;
+  }
+
+  .status-pending {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 100px;
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .body {
+    padding: 32px 40px 36px;
+  }
+
+  .items-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .items-table thead th {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #86868b;
+    text-align: left;
+    padding: 0 0 12px;
+    border-bottom: 2px solid #f0f0f2;
+    font-weight: 700;
+  }
+
+  .items-table thead th:last-child,
+  .items-table thead th:nth-child(3) {
+    text-align: right;
+  }
+
+  .items-table thead th:nth-child(2) {
+    text-align: center;
+  }
+
+  .items-table tbody td {
+    padding: 14px 0;
+    font-size: 14px;
+    color: #1d1d1f;
+    border-bottom: 1px solid #f5f5f7;
+  }
+
+  .items-table tbody td:nth-child(2) {
+    text-align: center;
+    color: #86868b;
+  }
+
+  .items-table tbody td:nth-child(3),
+  .items-table tbody td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-top: 4px;
+    border-top: 2px solid #1a1a2e;
+  }
+
+  .total-row .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #86868b;
+    font-weight: 700;
+  }
+
+  .total-row .amount {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a2e;
+  }
+
+  .payment-details {
+    background: #f8f9fb;
+    border: 1px solid rgba(26,26,46,0.08);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+
+  .payment-details h3 {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #1a1a2e;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .bank-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 40px;
+  }
+
+  .bank-field label {
+    display: block;
+    font-size: 11px;
+    color: #86868b;
+    margin-bottom: 2px;
+  }
+
+  .bank-field p {
+    font-size: 14px;
+    color: #1d1d1f;
+    font-weight: 600;
+  }
+
+  .bank-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 16px 40px;
+    border-top: 1px solid #f0f0f2;
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: #86868b;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .invoice {
+      box-shadow: none;
+      border-radius: 0;
+      max-width: 100%;
+    }
+    @page { margin: 1.5cm; size: A4; }
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 28px 24px; }
+    .body { padding: 24px 24px 28px; }
+    .header-meta { flex-direction: column; gap: 16px; }
+    .bank-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="invoice">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Nic Huzz</h1>
+        <p>Experience Creator &amp; Coach</p>
+      </div>
+      <div class="invoice-badge">
+        <h2>Invoice</h2>
+        <p class="inv-num">NH-2608-001</p>
+      </div>
+    </div>
+
+    <div class="header-meta">
+      <div class="meta-block">
+        <label>Bill To</label>
+        <p>Alyce</p>
+      </div>
+      <div class="meta-block">
+        <label>Invoice Date</label>
+        <p>10 August 2026</p>
+      </div>
+      <div class="meta-block">
+        <label>Status</label>
+        <p><span class="status-pending">Pending</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Healing Compass Workshop</td>
+          <td>1</td>
+          <td>$300.00</td>
+          <td>$300.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total-row">
+      <span class="label">Total Due</span>
+      <span class="amount">$300.00 AUD</span>
+    </div>
+
+    <div class="payment-details">
+      <h3>Payment Details - Bank Transfer (AUD)</h3>
+      <div class="bank-grid">
+        <div class="bank-field">
+          <label>Account Name</label>
+          <p>Nicholas Hurrell</p>
+        </div>
+        <div class="bank-field">
+          <label>Bank</label>
+          <p>Wise</p>
+        </div>
+        <div class="bank-field">
+          <label>BSB</label>
+          <p>774 001</p>
+        </div>
+        <div class="bank-field">
+          <label>Account Number</label>
+          <p>2072 680 14</p>
+        </div>
+        <div class="bank-field full">
+          <label>Reference</label>
+          <p>Alyce - Workshop</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>Thank you, Alyce. Any questions, message me on WhatsApp or Instagram @_huzz</p>
+  </div>
+
+</div>
+
+</body>
+</html>
