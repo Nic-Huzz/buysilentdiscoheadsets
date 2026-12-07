@@ -105,6 +105,15 @@ Deno.serve(async (req: Request) => {
 
     const cleanEmail = email.toLowerCase().trim()
 
+    // Determine source: UTM > fbc cookie (Meta ad click) > default
+    function detectSource(meta: Record<string, unknown> | undefined, fallback: string): string {
+      if (meta?.utm && (meta.utm as Record<string, string>)?.utm_source) {
+        return (meta.utm as Record<string, string>).utm_source
+      }
+      if (meta?.fbc) return 'meta'
+      return fallback
+    }
+
     // Check if contact exists
     const { data: existing } = await supabase
       .from('external_contacts')
@@ -123,10 +132,10 @@ Deno.serve(async (req: Request) => {
 
       const updateFields: Record<string, unknown> = { tags: updatedTags, metadata: mergedMetadata }
 
-      // If source is still the default, upgrade to the real UTM source
-      const newSource = metadata?.utm?.utm_source
-      if (newSource && (!existing.source || existing.source === 'headset-sales')) {
-        updateFields.source = newSource
+      // If source is still the default, upgrade to the real source
+      const detectedSource = detectSource(metadata, 'headset-sales')
+      if (detectedSource !== 'headset-sales' && (!existing.source || existing.source === 'headset-sales')) {
+        updateFields.source = detectedSource
       }
 
       const { error } = await supabase
@@ -141,7 +150,7 @@ Deno.serve(async (req: Request) => {
         .insert({
           email: cleanEmail,
           name: name || null,
-          source: (metadata?.utm?.utm_source) || 'headset-sales',
+          source: detectSource(metadata, 'headset-sales'),
           tags: [tag],
           subscribed: true,
           metadata: metadata ? { ...metadata, last_activity: new Date().toISOString() } : {},
@@ -173,7 +182,7 @@ Deno.serve(async (req: Request) => {
               user_id: 'ebe69854-2ebd-4236-a437-3a362f5e1af4',
               contact_name: name || cleanEmail.split('@')[0],
               contact_email: cleanEmail,
-              source: (metadata.utm?.utm_source) || 'Website',
+              source: detectSource(metadata, 'Website'),
               product_type: 'headset_sales',
               value: estimatedValue,
               status: 'lead',
@@ -185,9 +194,10 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    // Add to MailerLite and trigger welcome sequence for popup signups
+    // Add to MailerLite for popup signups AND quote requests
+    // MailerLite handles dedup natively - adding an existing subscriber to the same group is a no-op
     const mailerliteApiKey = Deno.env.get('MAILERLITE_API_KEY')
-    if (mailerliteApiKey && (tag === 'popup-free-headsets' || tag === 'popup-discount')) {
+    if (mailerliteApiKey && (tag === 'popup-free-headsets' || tag === 'popup-discount' || tag === 'quote-request')) {
       try {
         await fetch('https://connect.mailerlite.com/api/subscribers', {
           method: 'POST',
