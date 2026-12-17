@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Your Quote - Buy Silent Disco Headphones</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #5e17eb;
+      --purple-light: #8b5cf6;
+      --gold: #ffdd27;
+      --white: #ffffff;
+      --gray-light: #f5f5f7;
+      --gray-medium: #86868b;
+      --gray-dark: #1d1d1f;
+      --navy: #11151c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .quote-hero {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, #7c3aed 60%, var(--purple-light) 100%);
+      padding: 4.5rem 2rem 5rem;
+      color: var(--white);
+      position: relative;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .hero-details {
+      text-align: left;
+    }
+
+    .hero-details h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-details .subtitle {
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .hero-endorsement {
+      margin-top: 1.5rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-details {
+        text-align: center;
+      }
+      .hero-endorsement {
+        border-left: none;
+        border-top: 3px solid var(--gold);
+        padding-left: 0;
+        padding-top: 1rem;
+        text-align: center;
+      }
+      .hero-image {
+        order: 2;
+      }
+    }
+
+    .valid-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      background: rgba(255, 221, 39, 0.22);
+      border: 1px solid rgba(255, 221, 39, 0.35);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    /* Wave divider */
+    .wave-divider {
+      margin-top: -2px;
+      line-height: 0;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Section headings */
+    .section-heading {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    /* Quote summary */
+    .quote-summary {
+      background: var(--gray-light);
+      border-radius: 16px;
+      padding: 2rem;
+      margin: 1.5rem 0 2.5rem;
+      border-left: 4px solid var(--purple-dark);
+    }
+
+    .line-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      font-size: 1rem;
+    }
+
+    .line-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .line-item .label {
+      color: var(--gray-dark);
+    }
+
+    .line-item .value {
+      font-weight: 600;
+      color: var(--gray-dark);
+    }
+
+    .line-item .unit-price {
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+      font-weight: 400;
+    }
+
+    .line-total {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 0 0;
+      margin-top: 0.5rem;
+      border-top: 2px solid var(--purple-dark);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .line-total .label {
+      font-weight: 700;
+    }
+
+    .line-total .value {
+      color: var(--purple-dark);
+    }
+
+    .shipping-note {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+      line-height: 1.6;
+    }
+
+    /* Product cards */
+    .products {
+      padding: 2.5rem 0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 2px solid var(--gray-light);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 8px 30px rgba(94, 23, 235, 0.12);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      background: var(--gray-light);
+      padding: 1.5rem;
+    }
+
+    .product-card-body {
+      padding: 1.25rem;
+    }
+
+    .product-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .product-card .product-desc {
+      font-size: 0.85rem;
+      color: var(--gray-medium);
+      margin-bottom: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .product-card .product-specs {
+      list-style: none;
+      padding: 0;
+      font-size: 0.875rem;
+      color: var(--gray-dark);
+    }
+
+    .product-card .product-specs li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .product-card .product-specs li::before {
+      content: '\2713';
+      color: var(--purple-dark);
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .product-card .product-specs li:last-child {
+      border-bottom: none;
+    }
+
+    /* What's included */
+    .included {
+      padding: 2.5rem 0;
+    }
+
+    .included-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .included-grid { grid-template-columns: 1fr; }
+    }
+
+    .included-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--gray-light);
+      border-radius: 12px;
+    }
+
+    .included-item .icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .included-item p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .included-item strong {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Video section */
+    .video-section {
+      padding: 2.5rem 0;
+    }
+
+    .video-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .video-feature:last-child {
+      margin-bottom: 0;
+    }
+
+    .video-feature.reverse {
+      direction: rtl;
+    }
+
+    .video-feature.reverse > * {
+      direction: ltr;
+    }
+
+    @media (max-width: 600px) {
+      .video-feature {
+        grid-template-columns: 1fr;
+      }
+      .video-feature.reverse {
+        direction: ltr;
+      }
+    }
+
+    .video-feature video,
+    .video-feature .feature-img {
+      width: 100%;
+      border-radius: 16px;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      background: var(--navy);
+      max-height: 500px;
+    }
+
+    .video-feature-text h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .video-feature-text .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--purple-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-left: 3px solid var(--gold);
+      padding-left: 0.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .video-feature-text ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .video-feature-text li {
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      color: var(--gray-dark);
+      line-height: 1.5;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .video-feature-text li:last-child {
+      border-bottom: none;
+    }
+
+    .video-feature-text li::before {
+      content: '\2713';
+      color: var(--purple-dark);
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    /* Timeline */
+    .timeline-section {
+      background: var(--navy);
+      padding: 3.5rem 0;
+      color: var(--white);
+    }
+
+    .timeline-section .section-heading {
+      color: var(--white);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .timeline-step {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+
+    .timeline-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -3rem;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(94, 23, 235, 0.15);
+      border: 2px solid rgba(94, 23, 235, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .timeline-step.active .timeline-dot {
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple-light));
+      border-color: transparent;
+      color: var(--white);
+      box-shadow: 0 0 20px rgba(94, 23, 235, 0.4);
+    }
+
+    .timeline-days {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--purple-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-body p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    /* Founder section */
+    .founder-section {
+      padding: 3.5rem 0;
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 600px) {
+      .founder-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .founder-video video {
+      width: 100%;
+      border-radius: 16px;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      background: var(--navy);
+      max-height: 500px;
+    }
+
+    .founder-bio h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .founder-bio p {
+      font-size: 0.95rem;
+      color: var(--gray-dark);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .founder-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      background: var(--gray-light);
+      color: var(--purple-dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .founder-instagram:hover {
+      background: #e8e8ec;
+    }
+
+    /* CTA */
+    .quote-cta {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, #7c3aed 60%, var(--purple-light) 100%);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .quote-cta h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .quote-cta p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+    }
+
+    .quote-cta .trust-line {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      margin-top: 1.25rem;
+    }
+
+    .quote-cta .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple-dark);
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      border-radius: 100px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(94, 23, 235, 0.3);
+    }
+
+    .quote-cta .btn:hover {
+      background: #4a0ea8;
+      box-shadow: 0 6px 30px rgba(94, 23, 235, 0.45);
+    }
+
+    .quote-cta .btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Footer */
+    .quote-footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+    }
+
+    .quote-footer a {
+      color: var(--purple-dark);
+      text-decoration: none;
+    }
+
+    /* Sticky mobile CTA */
+    .sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--navy);
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 100;
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+      }
+
+      .sticky-cta .sticky-price {
+        color: var(--white);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .sticky-cta .sticky-price span {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 400;
+        color: var(--gray-medium);
+      }
+
+      .sticky-cta .sticky-btn {
+        background: var(--purple-dark);
+        color: var(--white);
+        padding: 0.65rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sticky-cta .sticky-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+
+      .quote-footer {
+        padding-bottom: 5rem;
+      }
+    }
+
+    /* Mobile fixes for inline grids */
+    @media (max-width: 600px) {
+      .roi-inputs { grid-template-columns: 1fr !important; }
+      .roi-results { grid-template-columns: 1fr !important; }
+      .growth-stages { grid-template-columns: 1fr !important; }
+      .scale-section-pad { padding: 0 1.25rem 1.25rem !important; }
+      .scale-section-pad > div:first-child { grid-template-columns: 1fr !important; }
+      .scale-section-pad > div:last-child { grid-template-columns: 1fr !important; }
+      .scale-intro-pad { padding: 2rem 1.25rem 1.25rem !important; }
+      .scale-footer-pad { padding: 0.75rem 1.25rem !important; }
+    }
+
+    /* ROI Calculator - Purple Glass */
+    .roi-wrap {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, #7c3aed 60%, var(--purple-light) 100%);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .roi-wrap::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .roi-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255,221,39,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .roi-wrap .section-heading { color: var(--white); position: relative; }
+    .roi-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; position: relative; }
+    .roi-inputs label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.35rem; color: rgba(255,255,255,0.7); }
+    .roi-inputs input[type="number"] {
+      width: 100%; padding: 0.85rem 1rem; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+      color: var(--white); font-size: 1.1rem; font-weight: 600; font-family: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s; backdrop-filter: blur(8px);
+    }
+    .roi-inputs input[type="number"]:focus {
+      outline: none; border-color: rgba(255,255,255,0.5);
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.1);
+    }
+    .roi-slider-wrap { position: relative; }
+    .roi-slider-value { display: flex; align-items: baseline; gap: 0.25rem; margin-bottom: 0.75rem; }
+    .roi-slider-value .currency { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.5); }
+    .roi-slider-value .amount { font-size: 2.25rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .roi-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.8) var(--fill, 11%), rgba(255,255,255,0.15) var(--fill, 11%));
+      outline: none; cursor: pointer;
+    }
+    .roi-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--white);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25); cursor: pointer; transition: transform 0.15s;
+    }
+    .roi-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    .roi-range::-webkit-slider-thumb:active { transform: scale(0.95); }
+    .roi-range::-moz-range-thumb {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--gold);
+      border: 3px solid var(--white); box-shadow: 0 2px 12px rgba(0,0,0,0.25); cursor: pointer;
+    }
+    .roi-range-labels { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.7rem; color: rgba(255,255,255,0.35); font-weight: 500; }
+    .roi-results { margin-top: 1.75rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; position: relative; }
+    .roi-card {
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 14px;
+      padding: 1.5rem 1.25rem; text-align: center;
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .roi-card:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); }
+    .roi-card .roi-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+    .roi-card .roi-value {
+      font-size: 1.75rem; font-weight: 800; color: var(--white); margin-top: 0.35rem;
+      letter-spacing: -0.02em; transition: transform 0.2s;
+    }
+    .roi-card .roi-value.bump { transform: scale(1.06); }
+    .roi-card:nth-child(2) .roi-value { color: var(--gold); }
+    .roi-card:nth-child(3) .roi-value { background: linear-gradient(135deg, #4ade80, #86efac); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .roi-card:nth-child(3).glow { box-shadow: 0 0 30px rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.25); }
+    .roi-hint { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255,255,255,0.25); text-align: center; position: relative; }
+  </style>
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xxjnchq70f");</script>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="quote-hero">
+    <div class="hero-split">
+      <div class="hero-details">
+        <h1>Your Quote, Ben</h1>
+        <p class="subtitle">265 Headphones, AV Hire Adelaide</p>
+        <span class="valid-badge">Valid for 14 days - Prepared 16 December 2026</span>
+        <p class="hero-endorsement">The best silent disco headset on the market, endorsed by Cisco, the founder of the silent disco movement. 30+ years of events, built into every headset.</p>
+      </div>
+      <div class="hero-image">
+        <img src="../images/equipment-headset.webp" alt="Premium Silent Disco Headphone">
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z"/></svg>
+  </div>
+
+  <div class="container">
+
+    <!-- Products -->
+    <section class="products">
+      <h2 class="section-heading">Your Equipment</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="../images/equipment-headset.webp" alt="Premium Silent Disco Headphone">
+          <div class="product-card-body">
+            <h3>Premium Headphone</h3>
+            <p class="product-desc">Hi-Fi wireless headphone with padded on-ear cups and LED channel indicator.</p>
+            <ul class="product-specs">
+              <li>Epic Sound Quality: Hi-Fi system</li>
+              <li>Full Immersion: Padded on-ear cushions</li>
+              <li>Eye Catching Visuals: LED Colours (Red / Green / Blue)</li>
+              <li>Run Any Event Length: 10 hour battery</li>
+              <li>Clear Sound Everywhere: 250m range</li>
+              <li>Fits All Head Sizes: Adjustable</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- See Them in Action -->
+    <section class="video-section">
+      <h2 class="section-heading">See Them in Action</h2>
+
+      <!-- Corporate Conferences: video left, text right -->
+      <div class="video-feature">
+        <video autoplay muted loop playsinline>
+          <source src="../images/event-videos/conference-aws.mp4" type="video/mp4">
+        </video>
+        <div class="video-feature-text">
+          <span class="tag">Corporate Conferences</span>
+          <h3>Seamless Multi-Session Events</h3>
+          <ul>
+            <li>Run multiple breakout sessions simultaneously in the same space. Each channel gets its own colour</li>
+            <li>No soundproofing needed. No room dividers. Just headphones and transmitters</li>
+            <li>Attendees switch channels instantly. No walking between rooms</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Large Scale Events: text left, video right -->
+      <div class="video-feature reverse">
+        <video autoplay muted loop playsinline>
+          <source src="../images/event-videos/conference-salesforce.mp4" type="video/mp4">
+        </video>
+        <div class="video-feature-text">
+          <span class="tag">Large Scale Events</span>
+          <h3>Scale to Any Size</h3>
+          <ul>
+            <li>No cap on headphone connections. 100, 200, 500 - the transmitter handles them all</li>
+            <li>250m range covers entire convention centres. No dead spots</li>
+            <li>Perfect for trade shows, exhibitions, and multi-day conferences</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Premium Experience: video left, text right -->
+      <div class="video-feature">
+        <video autoplay muted loop playsinline>
+          <source src="../images/event-videos/conference-ibm.mp4" type="video/mp4">
+        </video>
+        <div class="video-feature-text">
+          <span class="tag">Premium Client Experience</span>
+          <h3>Elevate Your AV Offering</h3>
+          <ul>
+            <li>Add silent disco headphones to your AV hire catalogue. High-margin rental addition</li>
+            <li>Custom branding with your logo or your client's logo on every headphone</li>
+            <li>On-ear design with padded cushions. Comfortable for all-day conference wear</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's included -->
+    <section class="included">
+      <h2 class="section-heading">What's Included</h2>
+      <div class="included-grid">
+        <div class="included-item">
+          <span class="icon">🎧</span>
+          <p><strong id="included-headphones">265 Headphones (255 paid + 10 free bonus)</strong> Ready to use out of the box. Compatible with your existing TX-60RF transmitters.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">📖</span>
+          <p><strong>Setup Guide</strong> Step-by-step instructions. Setup takes 5 minutes, no technical skills needed.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">🛡️</span>
+          <p><strong>1-Year Warranty</strong> Covers manufacturing defects and malfunctions. Faulty unit? We replace it.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">📧</span>
+          <p><strong>Priority Email Support</strong> Direct line to Nic for setup help, troubleshooting, and technical advice.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">🚀</span>
+          <p><strong>3 Months Free Access to Scale App</strong> Your desktop companion for experience creators. Plan events, build offers, and grow your audience.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">🎨</span>
+          <p><strong>Custom Light Colours</strong> Match your brand colours across all 3 LED channels. Included with your order.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">🏷️</span>
+          <p><strong>Custom Logo</strong> Your logo printed on every headphone. Included with your order.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">📡</span>
+          <p><strong>Frequency Analyser Test</strong> We'll run a frequency analyser to verify compatibility with your existing TX-60RF transmitters before shipping.</p>
+        </div>
+        <div class="included-item">
+          <span class="icon">📦</span>
+          <p><strong>Local Delivery to Adelaide</strong> Nic's family is based in Adelaide. We can arrange local delivery direct to your door.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Summary -->
+    <div class="quote-summary">
+      <h2 class="section-heading" style="text-align:left; margin-bottom:1.5rem;">Quote Summary</h2>
+      <div class="line-item">
+        <span class="label">255x Premium Headphones <span class="unit-price">(A$55 each)</span></span>
+        <span class="value">A$14,025</span>
+      </div>
+      <div class="line-item">
+        <span class="label">10x Premium Headphones <span class="unit-price">(Free Bonus)</span></span>
+        <span class="value" style="color:#16a34a;">Included</span>
+      </div>
+      <div class="line-item">
+        <span class="label">Custom Logo</span>
+        <span class="value" style="color:#16a34a;">Included</span>
+      </div>
+      <div class="line-item">
+        <span class="label">Custom Light Colours</span>
+        <span class="value" style="color:#16a34a;">Included</span>
+      </div>
+      <div class="line-item">
+        <span class="label">Frequency Analyser Test (TX-60RF compatibility)</span>
+        <span class="value" style="color:#16a34a;">Included</span>
+      </div>
+      <div class="line-item">
+        <span class="label">Shipping + Local Delivery to Adelaide</span>
+        <span class="value" style="color:#16a34a;">Included</span>
+      </div>
+      <div class="line-total">
+        <span class="label">Total</span>
+        <span class="value">A$14,025</span>
+      </div>
+      <p class="shipping-note">Shipping via air DDP (all customs and duties included). Local delivery to Adelaide arranged through family. Frequency analyser test run before shipping to confirm TX-60RF compatibility. Typical delivery 2-3 weeks from order confirmation.</p>
+    </div>
+
+    <!-- ROI Calculator -->
+    <section class="roi-calc" style="padding:2.5rem 0;">
+      <div class="roi-wrap">
+        <h2 class="section-heading">How Quickly Do They Pay for Themselves?</h2>
+        <div class="roi-inputs">
+          <div>
+            <label>Number of headsets rented per event</label>
+            <input type="number" id="roi-attendees" value="265" min="1" max="500">
+          </div>
+          <div class="roi-slider-wrap">
+            <label>Rental price per headset (A$)</label>
+            <div class="roi-slider-value">
+              <span class="currency">A$</span>
+              <span class="amount" id="roi-slider-display">10</span>
+            </div>
+            <input type="range" class="roi-range" id="roi-ticket" min="5" max="50" value="10" style="--fill: 11%;">
+            <div class="roi-range-labels">
+              <span>A$5</span>
+              <span>A$50</span>
+            </div>
+          </div>
+        </div>
+        <div class="roi-results">
+          <div class="roi-card">
+            <div class="roi-label">Your Investment</div>
+            <div class="roi-value" id="roi-investment">A$14,025</div>
+          </div>
+          <div class="roi-card">
+            <div class="roi-label">Revenue per event</div>
+            <div class="roi-value" id="roi-per-event">A$2,650</div>
+          </div>
+          <div class="roi-card" id="roi-break-card">
+            <div class="roi-label">Pays for itself in</div>
+            <div class="roi-value" id="roi-breakeven">7 events</div>
+          </div>
+        </div>
+        <p class="roi-hint">Drag the slider to see how quickly the equipment pays for itself through rentals.</p>
+      </div>
+    </section>
+
+    <!-- How Headsets Support Your Growth -->
+    <section class="section-growth" style="padding:2.5rem 0;">
+      <h2 class="section-heading">How Headsets Support Your Growth</h2>
+      <div class="growth-stages" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;">
+
+        <div style="background:var(--gray-light);border-radius:16px;padding:1.75rem;position:relative;border-left:4px solid var(--purple-dark);">
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple-dark);margin-bottom:0.35rem;">Stage 1</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">Expand Your Catalogue</h3>
+          <p style="font-size:0.85rem;color:var(--gray-medium);line-height:1.5;">Add silent disco headphones to your AV hire offering. Clients ask for them by name. No new skills needed, same plug-and-play setup as your existing gear.</p>
+        </div>
+
+        <div style="background:var(--gray-light);border-radius:16px;padding:1.75rem;position:relative;border-left:4px solid var(--purple-light);">
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple-light);margin-bottom:0.35rem;">Stage 2</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">High-Margin Rentals</h3>
+          <p style="font-size:0.85rem;color:var(--gray-medium);line-height:1.5;">Headphones rent at A$10-20 each per event. 265 headphones at a single corporate conference can generate A$2,650-5,300 in rental revenue.</p>
+        </div>
+
+        <div style="background:var(--gray-light);border-radius:16px;padding:1.75rem;position:relative;border-left:4px solid #22c55e;">
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#22c55e;margin-bottom:0.35rem;">Stage 3</div>
+          <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">Competitive Edge</h3>
+          <p style="font-size:0.85rem;color:var(--gray-medium);line-height:1.5;">Most AV companies don't offer this. You'll be the go-to for silent conferences, multi-session events, and corporate activations in Adelaide.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bonus: Scale App -->
+    <section class="section-scale" style="padding:3rem 0;">
+      <div style="background:linear-gradient(160deg, #0d0f18 0%, #131728 40%, #1a1535 100%);border-radius:20px;overflow:hidden;color:#fff;position:relative;">
+
+        <!-- Ambient glow -->
+        <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(94,23,235,0.15) 0%,transparent 70%);pointer-events:none;"></div>
+        <div style="position:absolute;bottom:-60px;left:-60px;width:250px;height:250px;background:radial-gradient(circle,rgba(255,221,39,0.08) 0%,transparent 70%);pointer-events:none;"></div>
+
+        <!-- Header -->
+        <div class="scale-intro-pad" style="padding:2.5rem 2.5rem 1.75rem;text-align:center;position:relative;">
+          <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;background:linear-gradient(135deg, #a78bfa, #fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.5rem;">Bonus Included With Your Order</p>
+          <h3 style="font-size:1.5rem;font-weight:800;margin-bottom:0.3rem;letter-spacing:-0.02em;">3 Months Free Access to Scale</h3>
+          <p style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Normally $499 setup + $99/month</p>
+        </div>
+
+        <!-- Card grid -->
+        <div class="scale-section-pad" style="padding:0 2.5rem 2.5rem;">
+
+          <!-- Two playbook cards side by side -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+
+            <!-- Playbook 1 -->
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(139,92,246,0.15);border-radius:16px;overflow:hidden;transition:border-color 0.3s;" onmouseenter="this.style.borderColor='rgba(139,92,246,0.35)'" onmouseleave="this.style.borderColor='rgba(139,92,246,0.15)'">
+              <div style="padding:1rem 1rem 0;">
+                <img src="../images/scale-position.png" alt="Sell Out Your Events playbook" style="width:100%;border-radius:10px;display:block;">
+              </div>
+              <div style="padding:1.25rem;">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:#a78bfa;flex-shrink:0;"></span>
+                  <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a78bfa;">Playbook</span>
+                </div>
+                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:0.3rem;letter-spacing:-0.01em;line-height:1.3;">"Sell Out Your Events"</h4>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.5;margin:0;">The strategies I used to fill rooms of 20-30 people every week.</p>
+              </div>
+            </div>
+
+            <!-- Playbook 2 -->
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(251,191,36,0.12);border-radius:16px;overflow:hidden;transition:border-color 0.3s;" onmouseenter="this.style.borderColor='rgba(251,191,36,0.3)'" onmouseleave="this.style.borderColor='rgba(251,191,36,0.12)'">
+              <div style="padding:1rem 1rem 0;">
+                <img src="../images/scale-fill.png" alt="Scale from 30 to 100+ playbook" style="width:100%;border-radius:10px;display:block;">
+              </div>
+              <div style="padding:1.25rem;">
+                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:#fbbf24;flex-shrink:0;"></span>
+                  <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#fbbf24;">Playbook</span>
+                </div>
+                <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:0.3rem;letter-spacing:-0.01em;line-height:1.3;">"Scale from 30 to 100+"</h4>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.5;margin:0;">The roadmap from small sessions to packed venues.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tools card: full width, horizontal layout -->
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(74,222,128,0.12);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:0;transition:border-color 0.3s;" onmouseenter="this.style.borderColor='rgba(74,222,128,0.3)'" onmouseleave="this.style.borderColor='rgba(74,222,128,0.12)'">
+            <div style="padding:1.75rem;">
+              <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;">
+                <span style="width:8px;height:8px;border-radius:50%;background:#4ade80;flex-shrink:0;"></span>
+                <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4ade80;">Event Tools</span>
+              </div>
+              <h4 style="font-size:1.05rem;font-weight:800;margin-bottom:0.75rem;letter-spacing:-0.01em;line-height:1.3;">Run your events like a business</h4>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem 1.5rem;">
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin:0;line-height:1.5;">&#10003; Pricing calculator</p>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin:0;line-height:1.5;">&#10003; Fill checklists</p>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin:0;line-height:1.5;">&#10003; Attendee tracking</p>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin:0;line-height:1.5;">&#10003; Profit per event</p>
+              </div>
+            </div>
+            <div style="padding:1rem 1rem 0;display:flex;align-items:flex-end;">
+              <img src="../images/scale-grow.png" alt="Event tools and tracking" style="width:100%;border-radius:10px 10px 0 0;display:block;">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="scale-footer-pad" style="background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.05);padding:1rem 2.5rem;text-align:center;">
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin:0;">Free for 3 months with your headset order. No setup fee. Cancel anytime.</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Timeline -->
+  <section class="timeline-section">
+    <div class="container">
+      <h2 class="section-heading">Order to Your Door</h2>
+      <div class="timeline">
+        <div class="timeline-step active">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-body">
+            <div class="timeline-days">Today</div>
+            <h3>Confirm Your Order</h3>
+            <p>Reply via email to lock in your quote. We'll send payment details. No upfront fees until you're ready.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-body">
+            <div class="timeline-days">7 - 10 days</div>
+            <h3>Manufacturing &amp; QA</h3>
+            <p>Your headphones are assembled and quality-tested.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-body">
+            <div class="timeline-days">5 - 8 days</div>
+            <h3>Shipping to Adelaide</h3>
+            <p>Full tracking provided. Shipped direct to Adelaide, South Australia. All customs and duties included.</p>
+          </div>
+        </div>
+        <div class="timeline-step">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-body">
+            <div class="timeline-days">5 minutes</div>
+            <h3>Setup &amp; Go</h3>
+            <p>Turn on headphones and pair with your existing transmitters. They sync automatically. No app, no tech skills needed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="founder-section">
+    <div class="container">
+      <h2 class="section-heading">Meet Nic Huzz</h2>
+      <div class="founder-grid">
+        <div class="founder-video">
+          <video controls playsinline preload="metadata" poster="../images/founder-portrait.jpg">
+            <source src="../images/founder-video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="founder-bio">
+          <p>I've run 200+ events in three years. From 5 people on Bondi Beach to 150 at Bali's biggest venues. I've tested every headset brand out there.</p>
+          <p>Cisco, aka Silent Disco Jesus, the founder of the silent disco movement, helped create these headsets, empowering them to become the market leader. Same headsets but priced for facilitators, not nightclubs. So cost is no longer a barrier for facilitators to create even better experiences.</p>
+          <a href="https://www.instagram.com/_huzz" target="_blank" class="founder-instagram">@_huzz on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="quote-cta">
+    <h2>Ready to Go?</h2>
+    <p>Reply via email to confirm your order or ask any questions.</p>
+    <a href="mailto:nic@buysilentdiscoheadphones.com?subject=AV%20Hire%20Adelaide%20-%20265%20Headphones&body=Hi%20Nic%2C%20I%27d%20like%20to%20confirm%20my%20order%20for%20265%20headphones." class="btn">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Reply via Email
+    </a>
+    <p class="trust-line">Trusted by 300+ events across 12 countries</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="quote-footer">
+    <p><a href="https://buysilentdiscoheadphones.com">buysilentdiscoheadphones.com</a> - Premium wireless headsets for events worldwide</p>
+  </div>
+
+<script>
+function calcROI() {
+  var investment = 14025;
+  var attendees = parseInt(document.getElementById('roi-attendees').value) || 0;
+  var slider = document.getElementById('roi-ticket');
+  var ticket = parseInt(slider.value) || 0;
+  var perEvent = attendees * ticket;
+  var breakeven = perEvent > 0 ? Math.ceil(investment / perEvent) : 0;
+  var pct = ((ticket - 5) / (50 - 5)) * 100;
+  slider.style.setProperty('--fill', pct + '%');
+  document.getElementById('roi-slider-display').textContent = ticket;
+  ['roi-investment', 'roi-per-event', 'roi-breakeven'].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.classList.add('bump');
+    setTimeout(function() { el.classList.remove('bump'); }, 200);
+  });
+  document.getElementById('roi-investment').textContent = 'A$' + investment.toLocaleString();
+  document.getElementById('roi-per-event').textContent = 'A$' + perEvent.toLocaleString();
+  document.getElementById('roi-breakeven').textContent = breakeven + ' event' + (breakeven !== 1 ? 's' : '');
+  var breakCard = document.getElementById('roi-break-card');
+  if (breakeven <= 2 && breakeven > 0) { breakCard.classList.add('glow'); } else { breakCard.classList.remove('glow'); }
+}
+document.getElementById('roi-ticket').addEventListener('input', calcROI);
+document.getElementById('roi-attendees').addEventListener('input', calcROI);
+calcROI();
+</script>
+</body>
+</html>
