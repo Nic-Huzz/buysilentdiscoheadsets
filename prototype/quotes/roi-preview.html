@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROI Calculator - Final</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-dark: #5e17eb;
+      --purple-light: #8b5cf6;
+      --gold: #ffdd27;
+      --white: #ffffff;
+      --gray-light: #f5f5f7;
+      --gray-medium: #86868b;
+      --gray-dark: #1d1d1f;
+      --navy: #11151c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', -apple-system, sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      padding: 3rem 1.5rem;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .section-heading {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    /* ROI Calculator - Purple Glass + Slider */
+    .roi-wrap {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, #7c3aed 60%, var(--purple-light) 100%);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .roi-wrap::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .roi-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255, 221, 39, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .roi-wrap .section-heading {
+      color: var(--white);
+      position: relative;
+    }
+
+    .roi-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      position: relative;
+    }
+
+    .roi-inputs label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.35rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .roi-inputs input[type="number"] {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    .roi-inputs input[type="number"]:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+    }
+
+    /* Slider */
+    .roi-slider-wrap {
+      position: relative;
+    }
+
+    .roi-slider-value {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .roi-slider-value .currency {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .roi-slider-value .amount {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .roi-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.8) var(--fill, 21%), rgba(255,255,255,0.15) var(--fill, 21%));
+      outline: none;
+      cursor: pointer;
+    }
+
+    .roi-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .roi-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .roi-range::-webkit-slider-thumb:active {
+      transform: scale(0.95);
+    }
+
+    .roi-range::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .roi-range-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 500;
+    }
+
+    /* Result cards */
+    .roi-results {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .roi-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .roi-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .roi-card .roi-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .roi-card .roi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-top: 0.35rem;
+      letter-spacing: -0.02em;
+      transition: transform 0.2s;
+    }
+
+    .roi-card .roi-value.bump {
+      transform: scale(1.06);
+    }
+
+    .roi-card:nth-child(2) .roi-value {
+      color: var(--gold);
+    }
+
+    .roi-card:nth-child(3) .roi-value {
+      background: linear-gradient(135deg, #4ade80, #86efac);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .roi-card:nth-child(3).glow {
+      box-shadow: 0 0 30px rgba(74, 222, 128, 0.12);
+      border-color: rgba(74, 222, 128, 0.25);
+    }
+
+    .roi-hint {
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.25);
+      text-align: center;
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      .roi-inputs { grid-template-columns: 1fr; }
+      .roi-results { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="roi-wrap">
+    <h2 class="section-heading">How Quickly Do They Pay for Themselves?</h2>
+    <div class="roi-inputs">
+      <div>
+        <label>Number of attendees (headsets)</label>
+        <input type="number" id="roi-attendees" value="22" min="1" max="500">
+      </div>
+      <div class="roi-slider-wrap">
+        <label>Ticket price per person</label>
+        <div class="roi-slider-value">
+          <span class="currency">$</span>
+          <span class="amount" id="roi-slider-display">50</span>
+        </div>
+        <input type="range" class="roi-range" id="roi-ticket" min="10" max="200" value="50" style="--fill: 21%;">
+        <div class="roi-range-labels">
+          <span>$10</span>
+          <span>$200</span>
+        </div>
+      </div>
+    </div>
+    <div class="roi-results">
+      <div class="roi-card">
+        <div class="roi-label">Your Investment</div>
+        <div class="roi-value" id="roi-investment">$1,098</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-label">Revenue per event</div>
+        <div class="roi-value" id="roi-per-event">$1,100</div>
+      </div>
+      <div class="roi-card glow" id="roi-break-card">
+        <div class="roi-label">Pays for itself in</div>
+        <div class="roi-value" id="roi-breakeven">1 event</div>
+      </div>
+    </div>
+    <p class="roi-hint">Drag the slider to see how quickly the equipment pays for itself.</p>
+  </div>
+</div>
+
+<script>
+function calcROI() {
+  var investment = 1098;
+  var attendees = parseInt(document.getElementById('roi-attendees').value) || 0;
+  var slider = document.getElementById('roi-ticket');
+  var ticket = parseInt(slider.value) || 0;
+  var perEvent = attendees * ticket;
+  var breakeven = perEvent > 0 ? Math.ceil(investment / perEvent) : 0;
+
+  // Update slider fill
+  var pct = ((ticket - 10) / (200 - 10)) * 100;
+  slider.style.setProperty('--fill', pct + '%');
+  document.getElementById('roi-slider-display').textContent = ticket;
+
+  // Animate values
+  ['roi-investment', 'roi-per-event', 'roi-breakeven'].forEach(function(id) {
+    var el = document.getElementById(id);
+    el.classList.add('bump');
+    setTimeout(function() { el.classList.remove('bump'); }, 200);
+  });
+
+  document.getElementById('roi-investment').textContent = '$' + investment.toLocaleString();
+  document.getElementById('roi-per-event').textContent = '$' + perEvent.toLocaleString();
+  document.getElementById('roi-breakeven').textContent = breakeven + ' event' + (breakeven !== 1 ? 's' : '');
+
+  // Green glow when 1-2 events
+  var breakCard = document.getElementById('roi-break-card');
+  if (breakeven <= 2 && breakeven > 0) {
+    breakCard.classList.add('glow');
+  } else {
+    breakCard.classList.remove('glow');
+  }
+}
+
+document.getElementById('roi-ticket').addEventListener('input', calcROI);
+document.getElementById('roi-attendees').addEventListener('input', calcROI);
+</script>
+
+</body>
+</html>
