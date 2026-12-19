@@ -1073,8 +1073,8 @@
           <div class="package-breakdown">10 paid + 2 free promo</div>
           <div class="promo-tag">2 free headphones included</div>
           <div class="package-price">
-            $648
-            <span class="before-shipping">+ shipping (TBC)</span>
+            $748
+            <span class="before-shipping">inc. $100 shipping (TBC)</span>
           </div>
         </div>
         <div class="package-option" data-pkg="22" onclick="selectPackage(22)">
@@ -1117,7 +1117,7 @@
       </div>
       <div class="line-item">
         <span class="label">Shipping to United States</span>
-        <span class="value" id="shipping-value">TBC</span>
+        <span class="value" id="shipping-value">$100 (TBC)</span>
       </div>
       <div class="line-item" id="lights-line">
         <label class="label" style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
@@ -1139,7 +1139,7 @@
       </div>
       <div class="line-total">
         <span class="label" id="total-label">Estimated Total</span>
-        <span class="value" id="quote-total">$648 + shipping</span>
+        <span class="value" id="quote-total">$748</span>
       </div>
       <p class="shipping-note">Shipping via air DDP (all customs and duties included, door to door). Typical delivery to the United States is 2-3 weeks from order confirmation. We'll confirm the exact shipping cost before payment.</p>
     </div>
@@ -1169,7 +1169,7 @@
         <div class="roi-results">
           <div class="roi-card">
             <div class="roi-label">Your Investment</div>
-            <div class="roi-value" id="roi-investment">$648</div>
+            <div class="roi-value" id="roi-investment">$748</div>
           </div>
           <div class="roi-card">
             <div class="roi-label">Revenue per event</div>
@@ -1298,7 +1298,7 @@
 
 <script>
 var packages = {
-  12: { total: 12, paid: 10, free: 2, headsetCost: 450, equipmentTotal: 648, shippingIncluded: false, shippingLabel: 'TBC', logoPrice: 150, lightsPrice: 50 },
+  12: { total: 12, paid: 10, free: 2, headsetCost: 450, equipmentTotal: 648, shippingIncluded: false, shippingLabel: '$100 (TBC)', shippingCost: 100, logoPrice: 150, lightsPrice: 50 },
   22: { total: 22, paid: 20, free: 2, headsetCost: 900, equipmentTotal: 1098, shippingIncluded: true, shippingLabel: 'Included', logoPrice: 0, lightsPrice: 0 }
 };
 
@@ -1404,16 +1404,17 @@ function updateTotal() {
   var pkg = packages[currentPkg];
   var addonTotal = getAddonTotal();
   var total = pkg.equipmentTotal + addonTotal;
-  var suffix = pkg.shippingIncluded ? '' : ' + shipping';
+  if (!pkg.shippingIncluded && pkg.shippingCost) { total += pkg.shippingCost; }
   var totalLabel = pkg.shippingIncluded ? 'Total' : 'Estimated Total';
   document.getElementById('total-label').textContent = totalLabel;
-  document.getElementById('quote-total').textContent = '$' + total.toLocaleString() + suffix;
+  document.getElementById('quote-total').textContent = '$' + total.toLocaleString();
   calcROI();
 }
 
 function calcROI() {
   var pkg = packages[currentPkg];
   var investment = pkg.equipmentTotal;
+  if (!pkg.shippingIncluded && pkg.shippingCost) { investment += pkg.shippingCost; }
   var addonTotal = typeof getAddonTotal === 'function' ? getAddonTotal() : 0;
   investment += addonTotal;
   var attendees = parseInt(document.getElementById('roi-attendees').value) || 0;
