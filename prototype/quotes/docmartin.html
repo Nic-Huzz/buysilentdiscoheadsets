@@ -1062,35 +1062,6 @@
       </div>
     </section>
 
-    <!-- Package selector -->
-    <section>
-      <h2 class="section-heading">Choose Your Package</h2>
-      <div class="package-selector">
-        <div class="package-option" data-pkg="22" onclick="selectPackage(22)">
-          <input type="radio" name="package" value="22">
-          <span class="package-radio"></span>
-          <span class="package-label">22 Headphones</span>
-          <div class="package-breakdown">20 paid + 2 free promo</div>
-          <div class="promo-tag">2 free headphones included</div>
-          <div class="package-price">
-            $1,098
-            <span class="before-shipping">inc. shipping</span>
-          </div>
-        </div>
-        <div class="package-option active" data-pkg="32" onclick="selectPackage(32)">
-          <input type="radio" name="package" value="32" checked>
-          <span class="package-radio"></span>
-          <span class="package-label">32 Headphones</span>
-          <div class="package-breakdown">30 paid + 2 free promo</div>
-          <div class="promo-tag">2 free headphones included</div>
-          <div class="best-value-tag">What you requested</div>
-          <div class="package-price">
-            $1,548
-            <span class="before-shipping">inc. shipping</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Quote Summary -->
     <div class="quote-summary">
@@ -1291,52 +1262,13 @@
   </div>
 
 <script>
-var packages = {
-  22: { total: 22, paid: 20, free: 2, headsetCost: 900, equipmentTotal: 1098, shippingIncluded: true, shippingLabel: 'Included', shippingCost: 0 },
-  32: { total: 32, paid: 30, free: 2, headsetCost: 1350, equipmentTotal: 1548, shippingIncluded: true, shippingLabel: 'Included', shippingCost: 0 }
-};
-
-var currentPkg = 32;
-
-function selectPackage(n) {
-  currentPkg = n;
-  var pkg = packages[n];
-
-  document.querySelectorAll('.package-option').forEach(function(el) {
-    el.classList.toggle('active', parseInt(el.dataset.pkg) === n);
-  });
-
-  document.getElementById('hero-subtitle').textContent = pkg.total + ' Headphones + 1 Transmitter, Canada';
-  document.getElementById('included-headphones').textContent = pkg.total + ' Headphones (' + pkg.paid + ' paid + ' + pkg.free + ' free promo)';
-  document.getElementById('paid-label').innerHTML = pkg.paid + 'x Premium Headphones <span class="unit-price">($45 each)</span>';
-  document.getElementById('paid-value').textContent = '$' + pkg.headsetCost.toLocaleString();
-  document.getElementById('free-label').innerHTML = pkg.free + 'x Premium Headphones <span class="unit-price">(Promo)</span>';
-
-  // Both packages always include everything (20+ at both tiers)
-  document.getElementById('shipping-value').textContent = 'Included';
-  document.getElementById('shipping-value').style.color = '#16a34a';
-
-  updateTotal();
-
-  document.getElementById('roi-attendees').value = pkg.total;
-  calcROI();
-
-  var msg = encodeURIComponent('Hi Nic, I\'d like to confirm my order for ' + pkg.total + ' headphones + 1 transmitter for my sessions');
-  var waUrl = 'https://wa.me/61423220241?text=' + msg;
-  document.getElementById('cta-btn').href = waUrl;
-  document.getElementById('sticky-btn').href = waUrl;
-}
+var pkg = { total: 32, paid: 30, free: 2, headsetCost: 1350, equipmentTotal: 1548 };
 
 function updateTotal() {
-  var pkg = packages[currentPkg];
-  var total = pkg.equipmentTotal;
-  document.getElementById('total-label').textContent = 'Total';
-  document.getElementById('quote-total').textContent = '$' + total.toLocaleString();
-  calcROI();
+  document.getElementById('quote-total').textContent = '$' + pkg.equipmentTotal.toLocaleString();
 }
 
 function calcROI() {
-  var pkg = packages[currentPkg];
   var investment = pkg.equipmentTotal;
   var attendees = parseInt(document.getElementById('roi-attendees').value) || 0;
   var slider = document.getElementById('roi-ticket');
