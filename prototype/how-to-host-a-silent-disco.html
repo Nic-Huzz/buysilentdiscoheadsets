@@ -6,12 +6,44 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-STPLR1WF8F');</script>
   <!-- Meta Pixel -->
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2258374091587901');fbq('track','PageView');</script>
+  <script>
+  // Meta CAPI deduplication + cookie helpers
+  function getMetaCookies() {
+    var result = {};
+    document.cookie.split(';').forEach(function(c) {
+      var parts = c.trim().split('=');
+      if (parts[0] === '_fbp') result.fbp = parts[1];
+      if (parts[0] === '_fbc') result.fbc = parts[1];
+    });
+    return result;
+  }
+  function generateEventId() {
+    return Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+  }
+  // Persist UTMs in sessionStorage on page load so they survive anchor clicks and scrolls
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
+      var val = params.get(k);
+      if (val) sessionStorage.setItem(k, val);
+    });
+  })();
+  function getStoredUtms() {
+    var utms = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k) {
+      var val = sessionStorage.getItem(k);
+      if (val) utms[k] = val;
+    });
+    return utms;
+  }
+  </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2258374091587901&ev=PageView&noscript=1"/></noscript>
 
+  <meta name="facebook-domain-verification" content="sw21t1hmlffj6hvbn38s9572emxg79" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Host a Silent Disco: 8 Steps + Checklist (2026)</title>
-  <meta name="description" content="How to host a silent disco in 2026: 8-step plan, full equipment list, real costs (from $949 for 20 headsets), venue tips & printable checklist. By a team with 350+ events.">
+  <title>How to Host a Silent Disco: Step-by-Step Guide (2027)</title>
+  <meta name="description" content="How to host a silent disco from someone who's done it 200+ times. Step-by-step equipment list, setup, venue tips, what goes wrong, and a printable checklist. From $45/headset.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -23,15 +55,15 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://buysilentdiscoheadphones.com/how-to-host-a-silent-disco.html">
-  <meta property="og:title" content="How to Host a Silent Disco: 8 Steps + Checklist (2026)">
-  <meta property="og:description" content="Everything you need to host a silent disco in 2026. Step-by-step planning, equipment list, venue tips, pricing breakdown, and a printable checklist.">
+  <meta property="og:title" content="How to Host a Silent Disco: Step-by-Step Guide (2027)">
+  <meta property="og:description" content="The definitive guide from someone who has hosted 200+ silent discos in 12 countries. Equipment, setup, mistakes to avoid, and a printable checklist.">
   <meta property="og:image" content="https://buysilentdiscoheadphones.com/images/hero-headphones.webp">
-  <meta property="og:site_name" content="Buy Silent Disco Headsets">
+  <meta property="og:site_name" content="Buy Silent Disco Headphones">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="How to Host a Silent Disco: 8 Steps + Checklist (2026)">
-  <meta name="twitter:description" content="Everything you need to host a silent disco in 2026. Step-by-step planning, equipment list, venue tips, pricing breakdown, and a printable checklist.">
+  <meta name="twitter:title" content="How to Host a Silent Disco: Step-by-Step Guide (2027)">
+  <meta name="twitter:description" content="The definitive guide from someone who has hosted 200+ silent discos in 12 countries. Equipment, setup, mistakes to avoid, and a printable checklist.">
   <meta name="twitter:image" content="https://buysilentdiscoheadphones.com/images/hero-headphones.webp">
 
   <!-- Google Fonts -->
@@ -47,10 +79,10 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Buy Silent Disco Headsets",
+    "name": "Buy Silent Disco Headphones",
     "url": "https://buysilentdiscoheadphones.com",
     "logo": "https://buysilentdiscoheadphones.com/images/logo.png",
-    "description": "Bali's largest silent disco brand. Premium wireless headsets for events, shipped worldwide.",
+    "description": "Silent disco headphones and wireless event equipment direct from the factory. Shipping worldwide.",
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer service",
@@ -64,8 +96,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How to Host a Silent Disco: The Complete Guide",
-    "description": "A comprehensive guide covering everything you need to host a silent disco, including equipment, planning steps, venue tips, pricing, and a printable checklist.",
+    "headline": "How to Host a Silent Disco: Step-by-Step Guide",
+    "description": "The complete guide to planning, setting up, and running a silent disco event. Equipment lists, venue advice, common mistakes, and a printable checklist from someone who has hosted 200+ events in 12 countries.",
     "image": "https://buysilentdiscoheadphones.com/images/hero-headphones.webp",
     "author": {
       "@type": "Person",
@@ -74,20 +106,20 @@
       "url": "https://buysilentdiscoheadphones.com/about.html",
       "worksFor": {
         "@type": "Organization",
-        "name": "Buy Silent Disco Headsets",
+        "name": "Buy Silent Disco Headphones",
         "url": "https://buysilentdiscoheadphones.com"
       }
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Buy Silent Disco Headsets",
+      "name": "Buy Silent Disco Headphones",
       "logo": {
         "@type": "ImageObject",
         "url": "https://buysilentdiscoheadphones.com/images/logo.png"
       }
     },
     "datePublished": "2026-02-06",
-    "dateModified": "2026-07-09",
+    "dateModified": "2026-12-22",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://buysilentdiscoheadphones.com/how-to-host-a-silent-disco.html"
@@ -101,23 +133,23 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to Host a Silent Disco",
-    "description": "Step-by-step guide to planning and hosting a successful silent disco event, from choosing your venue to distributing headphones to your guests.",
+    "description": "Step-by-step guide to planning and running a successful silent disco event, from choosing equipment to managing the night.",
     "totalTime": "P1D",
     "estimatedCost": {
       "@type": "MonetaryAmount",
       "currency": "USD",
-      "value": "869"
+      "value": "1097"
     },
     "supply": [
-      { "@type": "HowToSupply", "name": "Silent disco headphones (1 per guest or 1 per 2 guests for social events)" },
-      { "@type": "HowToSupply", "name": "RF transmitters (1 per audio channel, up to 3)" },
+      { "@type": "HowToSupply", "name": "Silent disco headphones (1 per guest for guided events, 1 per 2 guests for parties)" },
+      { "@type": "HowToSupply", "name": "RF transmitter (1 per audio channel)" },
+      { "@type": "HowToSupply", "name": "Charging cable ($19 USD, charges 16 headphones from one plug)" },
       { "@type": "HowToSupply", "name": "Audio sources (phone, laptop, or DJ mixer per channel)" },
       { "@type": "HowToSupply", "name": "AUX, RCA, or XLR cables" },
       { "@type": "HowToSupply", "name": "Power supply or portable battery for transmitters" },
       { "@type": "HowToSupply", "name": "Channel signage (red, green, blue)" }
     ],
     "tool": [
-      { "@type": "HowToTool", "name": "Charging rack for headphones" },
       { "@type": "HowToTool", "name": "Table for headphone distribution station" },
       { "@type": "HowToTool", "name": "Extension cables and power boards" }
     ],
@@ -125,50 +157,50 @@
       {
         "@type": "HowToStep",
         "position": 1,
-        "name": "Choose your venue",
-        "text": "Select an indoor or outdoor venue that suits your event size. Silent discos work in almost any space because there are no noise restrictions. Consider capacity, power access, and whether you need weather protection for outdoor events."
+        "name": "Get the right equipment",
+        "text": "You need wireless silent disco headphones ($45 USD each), at least one RF transmitter ($179 USD), a charging cable ($19 USD, charges 16 headphones from one plug), and an audio source. For a full 3-channel experience, get three transmitters and three audio sources."
       },
       {
         "@type": "HowToStep",
         "position": 2,
-        "name": "Calculate how many headphones you need",
-        "text": "For dance parties and social events, plan for 1 headphone per 2 guests (50-70% coverage). For guided experiences like yoga or breathwork, provide 1 headphone per guest. For weddings, 50-70% of your guest list is usually sufficient."
+        "name": "Choose your venue",
+        "text": "Silent discos work in almost any space because there is no external noise. Indoor venues are simpler. Outdoor venues are more dramatic. Consider capacity, power access, and dancing surface. We have run events at the Eiffel Tower, Brandenburg Gate, and Sagrada Familia."
       },
       {
         "@type": "HowToStep",
         "position": 3,
-        "name": "Plan your 3 channels",
-        "text": "Decide what audio will play on each channel. Popular configurations include three different music genres, a DJ battle format, or mixed formats like music on two channels and guided audio on a third. Assign a colour (red, green, blue) to each channel."
+        "name": "Calculate how many headphones you need",
+        "text": "For dance parties, plan for 1 headphone per 2 guests (50-70% coverage). For guided experiences like yoga or breathwork, provide 1 headphone per participant. For weddings, 50-70% of your guest list is enough. Always keep 10-15% extra as spares."
       },
       {
         "@type": "HowToStep",
         "position": 4,
-        "name": "Set up the transmitter and audio sources",
-        "text": "Connect each audio source to its transmitter using AUX, RCA, or XLR cables. Position transmitters centrally for maximum range coverage. Power on each transmitter and assign it to the correct channel."
+        "name": "Plan your channels",
+        "text": "Start with 3 channels - each headphone has a colour-coded LED (red, green, blue). Common formats: three genres, DJ battle, or two music channels plus one guided audio channel. With multiple transmitters you can run up to 10 channels."
       },
       {
         "@type": "HowToStep",
         "position": 5,
-        "name": "Test everything before guests arrive",
-        "text": "Test every pair of headphones on every channel. Walk the full venue area to confirm signal coverage. Check audio levels and adjust transmitter volume. Verify batteries are fully charged on all headphones."
+        "name": "Set up and connect",
+        "text": "Connect each audio source to its transmitter via AUX, RCA, or XLR. Position transmitters centrally for maximum 250m range coverage. Power on headphones and they sync automatically. Total setup takes about 10 minutes."
       },
       {
         "@type": "HowToStep",
         "position": 6,
-        "name": "Create a headphone station for distribution",
-        "text": "Set up a clearly visible table near the entrance with all headphones organised and ready. Have a team member manage distribution and provide brief instructions to each guest on how to switch channels and adjust volume."
+        "name": "Test everything before guests arrive",
+        "text": "Turn on every headphone and test all channels. Walk the full venue to check signal coverage. Set audio source volume to 80-90%, then adjust transmitter so a headphone at half volume sounds comfortably loud. Do this at least 30 minutes before doors open."
       },
       {
         "@type": "HowToStep",
         "position": 7,
-        "name": "Assign channel themes with signage",
-        "text": "Place visible signage near the DJ booth or transmitter area showing which channel plays what. Use colour-coded signs matching the LED colours: red, green, and blue. This helps guests find their preferred channel quickly."
+        "name": "Set up distribution and signage",
+        "text": "Place a clearly visible table near the entrance for headphone distribution. Have a team member give each guest a 15-second briefing. Place colour-coded channel signs at the DJ booth, dance floor, and distribution point."
       },
       {
         "@type": "HowToStep",
         "position": 8,
-        "name": "Brief your DJ or MC",
-        "text": "Make sure your DJ or MC understands the 3-channel system. Encourage them to interact with the crowd by referencing the LED colours and calling out channel switches. A good MC can turn channel switching into a competitive, engaging game."
+        "name": "Run the event and collect headphones",
+        "text": "Brief your DJ or MC on the 3-channel format and encourage crowd interaction using LED colours. At the end, announce collection 15-20 minutes early. Staff a return station near the exit. Count every headphone against your starting number."
       }
     ]
   }
@@ -185,7 +217,7 @@
         "name": "How many headphones do I need for a silent disco?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For dance parties and social events, plan for 1 headphone per 2 guests (50-80% of your expected attendance). For guided experiences like yoga, breathwork, or meditation, you need 1 headphone per participant. For weddings, 50-70% of your guest list is usually enough since not everyone will use headphones simultaneously."
+          "text": "For dance parties and social events, plan for 1 headphone per 2 guests (50-70% of expected attendance). For guided experiences like yoga, breathwork, or meditation, you need 1 headphone per participant. For weddings, 50-70% of your guest list is enough since not everyone dances at once. Always keep 10-15% extra as spares for technical issues."
         }
       },
       {
@@ -193,7 +225,7 @@
         "name": "How much does it cost to host a silent disco?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "If you buy your own equipment, a starter setup of 20 headphones at $39 USD each plus one transmitter at $169 USD costs $949 USD total. Renting typically costs $10-25 USD per headset per event. Beyond equipment, budget for your venue, DJs or playlists, and basic signage. A silent disco is one of the most cost-effective event formats because you eliminate expensive speaker hire, sound engineers, and noise permit fees. The equipment pays for itself after roughly 3 events."
+          "text": "If you buy equipment, a starter setup of 20 headphones ($45 USD each), one transmitter ($179 USD), and a charging cable ($19 USD) costs $1,098 USD total. Right now, every order includes 2 free headsets on top of your paid quantity. Renting typically costs $10-25 USD per headset per event. Buying pays for itself after about 3 events if you host regularly."
         }
       },
       {
@@ -201,7 +233,7 @@
         "name": "Can I host a silent disco outdoors?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, outdoor locations are some of the best venues for a silent disco. Beaches, parks, rooftops, gardens, and open fields all work perfectly. Since all audio goes through headphones, there are zero noise complaints. Our headphones have a 500m wireless range, so guests can spread across large outdoor areas. Just ensure your transmitters have access to power or use portable battery packs."
+          "text": "Yes. Outdoor venues are some of the best locations for silent discos. Beaches, parks, rooftops, and open fields all work. Since all audio goes through headphones, there are zero noise complaints. The headphones have a 250m wireless range, so guests can spread across large areas. Just make sure transmitters have power access and have a rain plan, as the headphones are not weather resistant."
         }
       },
       {
@@ -209,7 +241,7 @@
         "name": "Do I need a DJ for a silent disco?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not necessarily. You can run a silent disco with pre-made playlists from a phone or laptop connected to the transmitter. However, a live DJ adds energy, crowd interaction, and the ability to read the room and adapt. For DJ battle formats, you will want 2-3 DJs competing across different channels. For yoga or guided sessions, a facilitator with a microphone replaces the DJ role."
+          "text": "No. You can run a silent disco with pre-made Spotify playlists from a phone connected to the transmitter. A live DJ adds energy and crowd interaction, but is not required. For DJ battle formats, you want 2-3 DJs competing across channels. For yoga or guided sessions, a facilitator with a microphone replaces the DJ entirely."
         }
       },
       {
@@ -217,7 +249,7 @@
         "name": "What equipment do I need for a silent disco?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "At minimum, you need wireless silent disco headphones (one per guest or shared), at least one RF transmitter, an audio source (phone, laptop, or DJ mixer), and audio cables (AUX, RCA, or XLR). For a full 3-channel experience, you need three transmitters and three separate audio sources. We also recommend a charging station, spare batteries, channel signage, and a distribution table."
+          "text": "At minimum: wireless silent disco headphones (1 per guest or shared), at least 1 RF transmitter, a charging cable ($19, charges 16 headphones from one plug), an audio source (phone, laptop, or mixer), and audio cables (AUX, RCA, or XLR). For a full 3-channel experience, you need 3 transmitters and 3 audio sources. Also recommended: channel signage, a distribution table, and extension leads."
         }
       },
       {
@@ -225,39 +257,23 @@
         "name": "How long do silent disco headphone batteries last?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our silent disco headphones provide 10+ hours of continuous playback on a single charge. This comfortably covers most events from a 2-hour yoga session to an all-night dance party. We recommend fully charging all headphones the day before your event. Charging takes approximately 2-3 hours for a full charge."
+          "text": "Our headphones provide 10+ hours of continuous playback on a single charge. That covers everything from a 2-hour yoga session to an all-night dance party. Charge all headphones the day before your event. A full charge takes approximately 2-3 hours."
         }
       },
       {
         "@type": "Question",
-        "name": "Can I host a silent disco in an apartment or small venue?",
+        "name": "How far do silent disco headphones reach?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. Silent discos are perfect for small spaces because there is no sound bleed, no noise complaints from neighbours, and no need for bulky speaker equipment. You can host a silent disco in a living room, a small bar, a co-working space, or even a hotel room. The transmitter is compact and the headphones take up minimal space."
+          "text": "Our headphones have a 250m wireless range from the transmitter. That is more than enough for most indoor and outdoor venues. Position the transmitter centrally and elevated for maximum coverage. For very large events, you can add additional transmitters."
         }
       },
       {
         "@type": "Question",
-        "name": "How do I handle headphone collection at the end of the event?",
+        "name": "Do silent discos work for corporate events?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Set up a clearly marked collection station near the exit. Assign a team member to collect headphones as guests leave. Count your headphones before and after the event. For larger events, use a simple sign-out system or wristband exchange to track headphones. In our experience running 350+ events, having a visible, staffed collection point reduces lost headphones to near zero."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the best music format for a silent disco?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The most popular format is three different genres across three channels, such as pop and chart hits on red, electronic and house on green, and throwback classics on blue. DJ battles where two or three DJs compete for listeners are also hugely engaging. For non-music events, you can use one channel for guided audio and another for ambient music. The key is offering enough variety that every guest finds something they enjoy."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do silent discos work for corporate events and team building?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Silent discos are one of the most popular corporate team-building activities because they are inclusive, interactive, and memorable. The 3-channel system can be used for multi-language presentations, simultaneous breakout sessions, or a fun after-conference party. We have supplied equipment for events run by Amazon AWS, IBM, and EPSON. The format breaks down social barriers and gets people interacting in ways that traditional corporate events rarely achieve."
+          "text": "Yes. Silent discos are popular for corporate team building, conference after-parties, and multi-language presentations. The 3-channel system lets you run simultaneous breakout sessions in one room. We have supplied equipment for events run by AWS, IBM, Salesforce, and EPSON. AV Hire Adelaide ordered 255 units for conference use."
         }
       }
     ]
@@ -302,11 +318,11 @@
     "url": "https://buysilentdiscoheadphones.com/about.html",
     "worksFor": {
       "@type": "Organization",
-      "name": "Buy Silent Disco Headsets",
+      "name": "Buy Silent Disco Headphones",
       "url": "https://buysilentdiscoheadphones.com"
     },
     "knowsAbout": ["silent disco", "wireless headphones", "event technology", "breathwork", "experiential events"],
-    "description": "Founder of Bali's largest silent disco brand with 4 years of experience and 200+ events hosted."
+    "description": "Founder of Buy Silent Disco Headphones. 200+ events hosted across 12 countries since 2022. Started with 20 headphones on Bondi Beach."
   }
   </script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -350,9 +366,9 @@
         <div class="author-byline">
           <span>By <strong>Nic Huzz</strong></span>
           <span class="byline-separator">|</span>
-          <span>200+ events since 2022</span>
+          <span>200+ events across 12 countries</span>
           <span class="byline-separator">|</span>
-          <span>Updated July 9, 2026</span>
+          <span>Updated Dec 22, 2026</span>
         </div>
       </div>
     </div>
@@ -361,99 +377,104 @@
   <!-- ==================== -->
   <main>
 <article>
-<!-- HERO SECTION -->
+  <!-- HERO SECTION -->
   <!-- ==================== -->
   <section class="page-hero" style="background: linear-gradient(135deg, #5e17eb 0%, #8b5cf6 100%); padding: 5rem 0;">
     <div class="container" style="text-align: center;">
-      <h1 style="color: white; max-width: 800px; margin: 0 auto;">How to Host a Silent Disco: The Complete Guide</h1>
+      <h1 style="color: white; max-width: 800px; margin: 0 auto;">How to Host a Silent Disco</h1>
       <p style="color: rgba(255,255,255,0.9); font-size: 1rem; max-width: 700px; margin: 1.5rem auto 0;">
-        Everything you need to plan, set up, and run a silent disco that your guests will never forget. Equipment lists, step-by-step instructions, venue advice, pricing breakdowns, and a downloadable checklist - all from a team that has hosted hundreds of silent disco events.
+        I started with 20 headphones on Bondi Beach in 2022. Four years and 200+ events later, I have run silent discos at the Eiffel Tower, Brandenburg Gate, and Sagrada Familia. This is everything I wish someone had told me before my first one.
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
-        <a href="support.html#contact" class="btn btn-primary">Get Equipment Quote</a>
+        <a href="/#packages" class="btn btn-primary">Get A Quote</a>
         <a href="#checklist" class="btn btn-outline" style="color: white; border-color: white;">Skip to Checklist</a>
       </div>
     </div>
   </section>
 
   <!-- ==================== -->
-  <!-- WHAT IS A SILENT DISCO? -->
+  <!-- QUICK ANSWER -->
   <!-- ==================== -->
   <section class="section" style="background: white;">
     <div class="container" style="max-width: 900px;">
       <div class="answer-summary">
-        <p>To host a silent disco, you need wireless headphones ($39 USD each), at least one RF transmitter ($169 USD), and an audio source (phone, laptop, or DJ mixer). A 20-headphone starter setup costs $949 USD total. Setup takes under 10 minutes: connect audio to transmitter, power on headphones, and they sync automatically. No permits needed since there is zero external noise.</p>
+        <p>A silent disco needs wireless headphones ($45 USD each), at least one RF transmitter ($179 USD), a charging cable ($19 USD), and an audio source like a phone or laptop. A 20-headphone starter setup costs $1,098 USD. Setup takes about 10 minutes. Plug audio into the transmitter, power on the headphones, and they sync automatically. No noise permits needed because there is zero external sound.</p>
       </div>
+
       <h2>What Is a Silent Disco?</h2>
 
-      <p style="margin-top: 2rem; font-size: 1rem;">A silent disco is an event where everyone listens to music through wireless headphones instead of traditional speakers. The format originated in the early 2000s and has grown into a mainstream event category, with <a href="https://www.eventbrite.com/d/united-states/silent-disco/" style="color: var(--purple-dark); font-weight: 600;">Eventbrite listing thousands of silent disco events</a> annually worldwide. From the outside, the room looks surreal - dozens or hundreds of people dancing, singing, and moving to music that nobody else can hear. From the inside, every listener is immersed in crystal-clear, Hi-Fi audio delivered directly to their ears.</p>
+      <p style="margin-top: 2rem; font-size: 1rem;">Everyone wears headphones. Each pair receives audio wirelessly from a transmitter. From the outside, the room looks surreal. Dozens of people dancing and singing to music nobody else can hear. From the inside, every listener gets crystal-clear Hi-Fi audio delivered directly to their ears.</p>
 
-      <p style="font-size: 1rem;">The magic comes from the <strong>3-channel LED system</strong>. Each pair of headphones can tune into three independent audio channels, each identified by a glowing LED colour: red, green, or blue. This means three different DJs, playlists, or audio sources can play simultaneously. Guests switch channels with a single button press, and the colour on their headphones changes instantly, so everyone can see who is listening to what.</p>
+      <p style="font-size: 1rem;">The key feature is the <strong>3-channel LED system</strong>. Each headphone tunes into three independent audio channels, identified by a glowing LED: red, green, or blue. Three different DJs, playlists, or speakers can play at the same time. Guests switch channels with a single button press and the LED colour changes instantly, so everyone can see who is listening to what. With multiple transmitters, you can run up to 10 channels.</p>
 
-      <p style="font-size: 1rem;">The result is an experience that is part dance party, part visual spectacle, and part social experiment. People compare channels, try to convince friends to switch, and sing along to completely different songs while standing next to each other. It is unlike any other event format.</p>
+      <p style="font-size: 1rem;">The result is part dance party, part visual spectacle, part social experiment. People compare channels. Friends try to convert each other. Two people standing side by side sing completely different songs. It is unlike any other event format, and it works for everything from midnight beach raves to corporate conferences.</p>
 
-      <p style="font-size: 1rem;">If you want to understand the technology in depth, read our full guide on <a href="how-silent-disco-headphones-work.html" style="color: var(--purple-dark); font-weight: 600;">how silent disco headphones work</a>. But you do not need a technical background to host one. If you can plug in a cable and press play, you can run a silent disco.</p>
+      <p style="font-size: 1rem;">If you want the technical details, read our guide on <a href="how-silent-disco-headphones-work.html" style="color: var(--purple-dark); font-weight: 600;">how silent disco headphones work</a>. But you do not need a technical background to host one. If you can plug in a cable and press play, you can run a silent disco.</p>
     </div>
   </section>
 
   <!-- ==================== -->
-  <!-- WHAT EQUIPMENT DO YOU NEED? -->
+  <!-- EQUIPMENT -->
   <!-- ==================== -->
   <section class="section" style="background: var(--gray-light);">
     <div class="container" style="max-width: 900px;">
-      <h2>What Equipment Do You Need for a Silent Disco?</h2>
+      <h2>What Equipment Do You Need?</h2>
 
-      <p style="margin-top: 2rem; font-size: 1rem;">The equipment list is shorter than most people expect. A silent disco requires far less gear than a traditional speaker-based event. Here is everything you need.</p>
+      <p style="margin-top: 2rem; font-size: 1rem;">Less than you think. A silent disco requires far less gear than a traditional speaker event. Here is everything.</p>
 
       <!-- Equipment 1: Headphones -->
       <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; margin-top: 2rem; box-shadow: var(--shadow-sm);">
         <h3 style="margin-bottom: 1rem;">1. Wireless Silent Disco Headphones</h3>
-        <p style="font-size: 1rem;">These are the core of the experience. Each guest wears a pair of wireless headphones that receive audio from a transmitter via RF (radio frequency) signal. Look for headphones with:</p>
+        <p style="font-size: 1rem;">The core of the experience. Each guest wears a pair of wireless on-ear headphones that receive audio from a transmitter via RF signal. Look for:</p>
         <ul style="margin-left: 2rem; margin-top: 1rem; font-size: 1rem;">
           <li style="margin-bottom: 0.5rem;"><strong>3-channel support</strong> with LED colour indicators (red, green, blue)</li>
           <li style="margin-bottom: 0.5rem;"><strong>10+ hours battery life</strong> to outlast any event</li>
-          <li style="margin-bottom: 0.5rem;"><strong>500m+ wireless range</strong> for outdoor and large-venue coverage</li>
-          <li style="margin-bottom: 0.5rem;"><strong>Individual volume control</strong> so guests set their own level</li>
-          <li style="margin-bottom: 0.5rem;"><strong>Comfortable on-ear design</strong> for hours of wear</li>
+          <li style="margin-bottom: 0.5rem;"><strong>250m wireless range</strong> for outdoor and large-venue coverage</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Individual volume control</strong> so each guest sets their own level</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Foldable on-ear design</strong> for comfort and easy transport</li>
+          <li style="margin-bottom: 0.5rem;"><strong>20+ custom LED colours</strong> available to match your brand</li>
         </ul>
-        <p style="font-size: 1rem; margin-top: 1rem;">Our <a href="silent-disco-headphones.html" style="color: var(--purple-dark); font-weight: 600;">premium silent disco headphones</a> tick every box at <strong>$39 USD per headset</strong>. We use these across our own fleet of 750+ headphones for events every week.</p>
+        <p style="font-size: 1rem; margin-top: 1rem;">Our <a href="silent-disco-headphones.html" style="color: var(--purple-dark); font-weight: 600;">silent disco headphones</a> tick every box at <strong>$45 USD per headset</strong>. I use these across my own fleet for events every week.</p>
       </div>
 
       <!-- Equipment 2: Transmitters -->
       <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; margin-top: 1.5rem; box-shadow: var(--shadow-sm);">
         <h3 style="margin-bottom: 1rem;">2. RF Transmitters</h3>
-        <p style="font-size: 1rem;">The transmitter is what broadcasts audio to the headphones. You need <strong>one transmitter per channel</strong>. If you want to run all three channels with three different audio sources, you need three transmitters.</p>
-        <p style="font-size: 1rem;">Our professional transmitters cost <strong>$169 USD each</strong> and accept multiple input types: AUX (3.5mm), RCA, and XLR. This means you can connect them to virtually any audio source. Each transmitter supports 500+ headphones simultaneously with no signal degradation.</p>
-        <p style="font-size: 1rem;">For your first event, start with one or two transmitters. You can always add a third later as you get comfortable with the format.</p>
+        <p style="font-size: 1rem;">The transmitter broadcasts audio to the headphones. You need <strong>one transmitter per channel</strong>. For a standard 3-channel setup, that is three transmitters. For a simpler event, start with one or two and add more later.</p>
+        <p style="font-size: 1rem;">Our transmitters cost <strong>$179 USD each</strong> and accept AUX (3.5mm), RCA, and XLR inputs. That means they connect to any audio source. Each transmitter supports 500+ headphones simultaneously with no signal degradation, and the signal reaches <strong>250m</strong>.</p>
       </div>
 
-      <!-- Equipment 3: Audio Sources -->
+      <!-- Equipment 3: Charging Cable -->
       <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; margin-top: 1.5rem; box-shadow: var(--shadow-sm);">
-        <h3 style="margin-bottom: 1rem;">3. Audio Sources</h3>
-        <p style="font-size: 1rem;">Each transmitter needs an audio source. This can be as simple or as professional as you like:</p>
+        <h3 style="margin-bottom: 1rem;">3. Charging Cable</h3>
+        <p style="font-size: 1rem;">One charging cable (<strong>$19 USD</strong>) charges <strong>16 headphones from a single power plug</strong>. For a 50-headphone setup, you need four cables. This is the piece most first-timers forget to order. Do not be that person.</p>
+      </div>
+
+      <!-- Equipment 4: Audio Sources -->
+      <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; margin-top: 1.5rem; box-shadow: var(--shadow-sm);">
+        <h3 style="margin-bottom: 1rem;">4. Audio Sources</h3>
+        <p style="font-size: 1rem;">Each transmitter needs something to play. This can be as simple or professional as you like:</p>
         <ul style="margin-left: 2rem; margin-top: 1rem; font-size: 1rem;">
           <li style="margin-bottom: 0.5rem;"><strong>Smartphone or tablet</strong> running Spotify, Apple Music, or any streaming app</li>
           <li style="margin-bottom: 0.5rem;"><strong>Laptop</strong> with pre-built playlists or DJ software</li>
           <li style="margin-bottom: 0.5rem;"><strong>DJ controller or mixer</strong> for live mixing</li>
           <li style="margin-bottom: 0.5rem;"><strong>Microphone</strong> for live voice (yoga, breathwork, guided tours, MC)</li>
         </ul>
-        <p style="font-size: 1rem; margin-top: 1rem;">You do not need expensive equipment. Some of the best silent disco events we have run in Bali used nothing more than three phones connected to three transmitters, each running a different Spotify playlist.</p>
+        <p style="font-size: 1rem; margin-top: 1rem;">Some of the best events I have run used nothing more than three phones, each with a different Spotify playlist. You do not need expensive gear.</p>
       </div>
 
-      <!-- Equipment 4: Cables and Power -->
+      <!-- Equipment 5: Cables and Accessories -->
       <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; margin-top: 1.5rem; box-shadow: var(--shadow-sm);">
-        <h3 style="margin-bottom: 1rem;">4. Cables, Power, and Accessories</h3>
-        <p style="font-size: 1rem;">Round out your setup with:</p>
+        <h3 style="margin-bottom: 1rem;">5. Cables, Power, and Accessories</h3>
         <ul style="margin-left: 2rem; margin-top: 1rem; font-size: 1rem;">
           <li style="margin-bottom: 0.5rem;"><strong>Audio cables</strong> - AUX, RCA, or XLR depending on your audio source</li>
           <li style="margin-bottom: 0.5rem;"><strong>Power supply</strong> - extension leads, power boards, or portable batteries for outdoor setups</li>
-          <li style="margin-bottom: 0.5rem;"><strong>Charging rack</strong> - to charge all headphones before the event</li>
-          <li style="margin-bottom: 0.5rem;"><strong>Channel signage</strong> - colour-coded signs showing what is playing on each channel</li>
+          <li style="margin-bottom: 0.5rem;"><strong>Channel signage</strong> - colour-coded signs showing what plays on each channel</li>
           <li style="margin-bottom: 0.5rem;"><strong>Distribution table</strong> - a visible station where guests collect and return headphones</li>
         </ul>
       </div>
 
-      <p style="margin-top: 2rem; font-size: 1rem;">Need help choosing the right gear? Our <a href="best-silent-disco-headphones.html" style="color: var(--purple-dark); font-weight: 600;">buyer's guide to the best silent disco headphones</a> compares specs, pricing, and features across different tiers.</p>
+      <p style="margin-top: 2rem; font-size: 1rem;">Not sure which setup fits your event? Our <a href="best-silent-disco-headphones.html" style="color: var(--purple-dark); font-weight: 600;">buyer's guide</a> compares specs, pricing, and features. Or <a href="support.html#contact" style="color: var(--purple-dark); font-weight: 600;">get a quote</a> and we will recommend the right package for your event size.</p>
     </div>
   </section>
 
@@ -464,7 +485,7 @@
     <div class="container" style="max-width: 900px;">
       <h2 style="color: white; text-align: center; margin-bottom: var(--spacing-lg);">Step-by-Step: How to Plan Your Silent Disco</h2>
 
-      <p style="color: rgba(255,255,255,0.9); font-size: 1rem; text-align: center; max-width: 700px; margin: 0 auto 3rem;">Follow these eight steps and your event will run smoothly. We have refined this process across hundreds of events - skip any step and you are inviting problems.</p>
+      <p style="color: rgba(255,255,255,0.9); font-size: 1rem; text-align: center; max-width: 700px; margin: 0 auto 3rem;">I have refined this process over 200+ events. Skip any step and you are inviting a problem I have already solved the hard way.</p>
 
       <div style="display: grid; gap: 2rem;">
         <!-- Step 1 -->
@@ -472,7 +493,9 @@
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">1</div>
           <div>
             <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Choose Your Venue</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">One of the biggest advantages of a silent disco is that almost any space works. Beaches, rooftops, parks, warehouses, hotel ballrooms, backyards, living rooms - anywhere you can fit your guests. Indoor venues are simpler (no weather concerns, easy power access). Outdoor venues are more dramatic and give you the "dancing in silence under the stars" visual that photographs so well. Consider capacity, access to power outlets, and whether the ground surface is suitable for dancing. We have run events on Bali's beaches, in rice field villas, and in underground clubs. Every venue brings a different energy.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Almost any space works. Beaches, rooftops, parks, warehouses, hotel ballrooms, backyards, living rooms. The only real requirements are enough room for your guests and access to power for the transmitters.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">Indoor venues are simpler. No weather risk, easy power, and the controlled lighting makes the LED headphones glow beautifully. Outdoor venues are more dramatic. Dancing in silence under the stars photographs incredibly well, and you will never get a noise complaint.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">I have run events on Bali's beaches, in rice field villas, at the Eiffel Tower, in front of the Brandenburg Gate, and in underground clubs. Every venue brings different energy. The format adapts to all of them.</p>
           </div>
         </div>
 
@@ -481,7 +504,9 @@
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">2</div>
           <div>
             <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Calculate How Many Headphones You Need</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">This depends on your event type. For <strong>dance parties and social events</strong>, plan for 1 headphone per 2 guests. Not everyone uses headphones at the same time - some guests will be socialising, getting drinks, or taking breaks. A 100-person party runs well with 50-70 headphones. For <strong>guided experiences</strong> like yoga, breathwork, or meditation, you need 1 headphone per participant since everyone participates simultaneously. For <strong>weddings</strong>, 50-70% coverage works because the headphone portion is usually one part of a longer evening. Always have a few spares in case of technical issues.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">This depends on your event type. For <strong>dance parties and social events</strong>, plan for 1 headphone per 2 guests. Not everyone uses headphones at the same time. Some guests will be socialising, getting drinks, or taking breaks. A 100-person party runs well with 50-70 headphones.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">For <strong>guided experiences</strong> like yoga, breathwork, or meditation, you need 1 headphone per participant because everyone is listening simultaneously.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">For <strong>weddings</strong>, 50-70% coverage works because the headphone portion is usually one part of a longer evening. Always keep 10-15% extra as spares.</p>
           </div>
         </div>
 
@@ -489,8 +514,10 @@
         <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: var(--border-radius-lg); padding: 2rem; display: flex; gap: 2rem; align-items: flex-start;">
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">3</div>
           <div>
-            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Plan Your 3 Channels</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Channel planning is where the creative magic happens. The most common format is <strong>three different genres</strong>: pop and chart hits on red, electronic and house on green, throwback classics and sing-alongs on blue. But you are not limited to music. We have run events with a <strong>DJ battle</strong> format (three DJs compete for listeners), <strong>multi-language</strong> setups (same audio in three languages), and <strong>hybrid formats</strong> (two music channels plus one guided meditation channel for a chill-out zone). The key is making each channel distinct enough that switching feels like entering a completely different world. Label each channel clearly with colour-coded signage so guests know what they are choosing.</p>
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Plan Your Channels</h3>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">This is where the creative magic happens. The most common format is <strong>three different genres</strong>: pop and chart hits on red, electronic and house on green, throwback classics and sing-alongs on blue.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">But you are not limited to music. I have run <strong>DJ battle</strong> formats where three DJs compete for listeners, <strong>multi-language</strong> setups for conferences, and <strong>hybrid formats</strong> with two music channels plus one guided meditation channel for a chill-out zone.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">The key rule: make each channel distinct enough that switching feels like entering a different world. If red plays pop and green plays soft rock, that is not enough contrast. Make green hip-hop or electronic. The bigger the difference, the more fun people have switching.</p>
           </div>
         </div>
 
@@ -498,8 +525,9 @@
         <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: var(--border-radius-lg); padding: 2rem; display: flex; gap: 2rem; align-items: flex-start;">
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">4</div>
           <div>
-            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Set Up the Transmitter and Audio Sources</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Connect each audio source to its transmitter using the appropriate cable (AUX, RCA, or XLR). Position your transmitters centrally within the venue for maximum coverage. Our transmitters deliver a 500m wireless range, so even at large outdoor events, a central placement covers the entire area. Make sure each transmitter is set to the correct channel. Power them on, start your audio, and verify the signal is broadcasting. The entire setup takes less than 10 minutes once you have done it a couple of times.</p>
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Set Up the Transmitters</h3>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Connect each audio source to its transmitter using the appropriate cable (AUX, RCA, or XLR). Position transmitters centrally within the venue for maximum coverage. The wireless range is 250m, so a central placement covers even large outdoor areas.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">Set each transmitter to the correct channel, power them on, start your audio, and verify the signal is broadcasting. The entire setup takes about 10 minutes once you have done it a couple of times.</p>
           </div>
         </div>
 
@@ -508,7 +536,9 @@
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">5</div>
           <div>
             <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Test Everything Before Guests Arrive</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">This step is non-negotiable. Turn on every pair of headphones and test them on each channel. Walk the full venue perimeter to verify signal coverage - especially corners, far edges, and any areas behind walls or obstacles. Check audio levels: each channel should be at a comfortable volume without needing to crank the headphones to maximum. Confirm all batteries are fully charged. We recommend doing this walkthrough at least 30 minutes before doors open. At our Bali events, we run a full equipment check two hours before every event, no exceptions.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">This step is non-negotiable. Turn on every pair of headphones and test all three channels. Walk the full venue perimeter, especially corners, far edges, and areas behind walls or obstacles.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">Check audio levels carefully. Set each audio source to 80-90% volume, then adjust the transmitter so a headphone at half volume sounds comfortably loud. If guests have to crank their headphones to maximum, your source level is too low.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">Confirm all batteries are fully charged. Do this walkthrough at least 30 minutes before doors open. I run a full equipment check two hours before every event, no exceptions.</p>
           </div>
         </div>
 
@@ -516,8 +546,10 @@
         <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: var(--border-radius-lg); padding: 2rem; display: flex; gap: 2rem; align-items: flex-start;">
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">6</div>
           <div>
-            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Create a Headphone Station for Distribution</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Set up a clearly visible table near the entrance where guests collect their headphones. Have a team member stationed here to hand out headphones and give a quick 15-second briefing: "Press this button to switch channels, this dial controls volume, and the colours match the signage over there." This small interaction dramatically reduces confusion and ensures people engage with the experience from the start. At the end of the night, this same station becomes your collection point. Count headphones in and out. A simple tally system prevents losses.</p>
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Set Up Distribution and Signage</h3>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Place a clearly visible table near the entrance where guests collect headphones. Station a team member here to give each guest a quick 15-second briefing: "Press this button to switch channels, this dial controls volume, and the colours match the signs over there."</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">This small interaction dramatically reduces confusion and gets people engaged from the start. Place colour-coded channel signs at the DJ booth, the dance floor, and the distribution point. Make them large and visible from anywhere on the floor.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">Example signage: <strong style="color: #ef4444;">RED - Pop and Chart Hits</strong>, <strong style="color: #22c55e;">GREEN - Electronic and House</strong>, <strong style="color: #3b82f6;">BLUE - Throwback Classics</strong>.</p>
           </div>
         </div>
 
@@ -525,8 +557,9 @@
         <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: var(--border-radius-lg); padding: 2rem; display: flex; gap: 2rem; align-items: flex-start;">
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">7</div>
           <div>
-            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Assign Channel Themes with Signage</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">Place clear, colour-coded signs near the DJ booth, on the dance floor, and at the headphone station. Each sign should show the channel colour and what is playing. For example: <strong style="color: #ef4444;">RED - Pop & Chart Hits</strong>, <strong style="color: #22c55e;">GREEN - Electronic & House</strong>, <strong style="color: #3b82f6;">BLUE - Throwback Classics</strong>. Update the signs if channel content changes during the event. Good signage is the difference between confused guests and engaged ones. Make the signs large, illuminated if possible, and visible from anywhere on the dance floor.</p>
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Brief Your DJ or MC</h3>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">A great MC transforms a good silent disco into an unforgettable one. Brief them on the 3-channel format and encourage them to reference the LED colours. "I see a lot of green out there. Let's get those red listeners to switch!" creates friendly competition and engagement.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">In a DJ battle, the crowd votes with their headphones. A good MC narrates the battle in real time and it becomes electric. Even if you are running playlists without a live DJ, an MC who keeps energy high and guides channel switching makes a massive difference.</p>
           </div>
         </div>
 
@@ -534,8 +567,10 @@
         <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: var(--border-radius-lg); padding: 2rem; display: flex; gap: 2rem; align-items: flex-start;">
           <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; color: var(--navy); flex-shrink: 0;">8</div>
           <div>
-            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Brief Your DJ or MC</h3>
-            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">A great DJ or MC transforms a good silent disco into an unforgettable one. Brief them on the 3-channel format and encourage them to interact with the crowd by referencing the LED colours. Phrases like "I see a lot of green out there - let's get those red listeners to switch!" create friendly competition and engagement. In a DJ battle format, the crowd essentially votes with their headphones, and a good MC narrates the battle in real time. Even if you are running playlists without a live DJ, having an MC who keeps energy high and guides channel switching makes a massive difference to the overall experience.</p>
+            <h3 style="color: var(--gold); margin-bottom: 0.5rem;">Collect Every Headphone at the End</h3>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0;">This is the step most first-timers underestimate. At the end of the night, guests are tired, excited, or distracted. Without a clear system, you will lose headphones.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">Make an announcement 15-20 minutes before the end. Set up a staffed collection station near the exit. Count every headphone against your starting number. For events over 50 people, use a simple wristband or ticket exchange so you know exactly who has what.</p>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin: 0.75rem 0 0;">In 200+ events, I have found that a visible, staffed collection point reduces lost headphones to near zero.</p>
           </div>
         </div>
       </div>
@@ -543,72 +578,55 @@
   </section>
 
   <!-- ==================== -->
-  <!-- SILENT DISCO FOR DIFFERENT EVENTS -->
+  <!-- WHAT GOES WRONG -->
   <!-- ==================== -->
   <section class="section" style="background: white;">
-    <div class="container">
-      <h2 style="text-align: center; margin-bottom: var(--spacing-sm);">Silent Disco for Different Event Types</h2>
-      <p class="text-center" style="max-width: 700px; margin: 0 auto var(--spacing-lg); font-size: 1rem;">
-        The silent disco format adapts to virtually any event. Here are the most popular use cases, with dedicated guides for each.
-      </p>
+    <div class="container" style="max-width: 900px;">
+      <h2>What Goes Wrong (and How to Prevent It)</h2>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-        <!-- Weddings -->
-        <a href="/silent-disco-headphones-for-weddings/" style="text-decoration: none; color: inherit;">
-          <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
-            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Weddings</h3>
-            <p style="font-size: 1rem; color: var(--gray-dark);">Keep the reception going past noise curfews. The LED lights create magical photo moments, and the 3-channel system lets different generations choose their music. We have seen silent disco wedding receptions run until 3am without a single noise complaint.</p>
-            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the wedding guide &rarr;</span>
-          </div>
-        </a>
+      <p style="margin-top: 2rem; font-size: 1rem;">Every mistake on this list is one I have either made myself or seen someone else make. These are the problems that actually happen, not theoretical risks.</p>
 
-        <!-- Corporate Events -->
-        <a href="/silent-disco-headphones-for-corporate-events/" style="text-decoration: none; color: inherit;">
-          <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
-            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Corporate Events</h3>
-            <p style="font-size: 1rem; color: var(--gray-dark);">Team building, conference after-parties, multi-language presentations, and breakout sessions. We have supplied equipment for Amazon AWS, IBM, and EPSON events. The format breaks down barriers and gets people interacting.</p>
-            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the corporate guide &rarr;</span>
-          </div>
-        </a>
+      <div style="display: grid; gap: 1.5rem; margin-top: 2rem;">
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Dead headphones mid-event</h3>
+          <p style="font-size: 1rem;">The most common and most preventable problem. Charge every headphone the day before and verify each one hits 100%. Our headphones last 10+ hours on a full charge, but a half-charged unit can die during the peak of your event. One charging cable charges 16 headphones from a single plug, so this takes minimal effort.</p>
+        </div>
 
-        <!-- Festivals -->
-        <a href="/silent-disco-headphones-for-festivals/" style="text-decoration: none; color: inherit;">
-          <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
-            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Festivals</h3>
-            <p style="font-size: 1rem; color: var(--gray-dark);">Scale to hundreds of listeners with a single transmitter supporting 500+ headphones. No speaker hire, no sound engineer, no noise permits. Perfect for late-night festival stages and multi-day events.</p>
-            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the festival guide &rarr;</span>
-          </div>
-        </a>
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Running out of headphones</h3>
+          <p style="font-size: 1rem;">Guests standing around watching others dance kills the vibe faster than anything. Always have 10-15% more headphones than your estimate. It is better to pack extra than to turn people away. For ticketed events, cap attendance to match your headphone count.</p>
+        </div>
 
-        <!-- Yoga & Wellness -->
-        <a href="/silent-disco-headphones-for-yoga-and-wellness/" style="text-decoration: none; color: inherit;">
-          <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
-            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Yoga and Wellness</h3>
-            <p style="font-size: 1rem; color: var(--gray-dark);">The padded ear cups create a private sound cocoon for each participant. Run breathwork, meditation, and yoga sessions in any environment - including shared spaces and outdoor settings where speaker audio would be impractical.</p>
-            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the wellness guide &rarr;</span>
-          </div>
-        </a>
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Channels that sound too similar</h3>
+          <p style="font-size: 1rem;">If red plays pop and green plays soft rock, nobody switches. Make each channel a different world. Pop, electronic, and throwbacks. Or hip-hop, Latin, and 80s. The bigger the contrast, the more fun people have exploring.</p>
+        </div>
 
-        <!-- Birthday Parties -->
-        <a href="/silent-disco-headphones-for-birthday-parties/" style="text-decoration: none; color: inherit;">
-          <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
-            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Birthday Parties</h3>
-            <p style="font-size: 1rem; color: var(--gray-dark);">A silent disco adds a unique, memorable twist to any birthday celebration. Works brilliantly in apartments, backyards, and rented spaces where noise is a concern. Guests of all ages love the channel-switching format.</p>
-            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the birthday guide &rarr;</span>
-          </div>
-        </a>
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Transmitter in a corner</h3>
+          <p style="font-size: 1rem;">RF signal works best from a central position. Putting the transmitter in a corner means one side of the venue gets strong signal while the other side drops out. Position transmitters in the middle of the space, ideally elevated on a table or stage. The 250m range covers most venues easily from a central spot.</p>
+        </div>
 
-        <!-- Guided Tours -->
-        <a href="/silent-disco-headphones-for-guided-tours/" style="text-decoration: none; color: inherit;">
-          <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
-            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Guided Tours</h3>
-            <p style="font-size: 1rem; color: var(--gray-dark);">Museums, city tours, gallery walks, and campus tours all benefit from wireless headphones. Guides speak at a natural volume while every participant hears them perfectly, even in noisy outdoor environments. Multi-language tours run seamlessly on separate channels.</p>
-            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the guided tour guide &rarr;</span>
-          </div>
-        </a>
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">No rain backup for outdoor events</h3>
+          <p style="font-size: 1rem;">The headphones are not weather resistant. If you are hosting outdoors, have a covered fallback area ready. A marquee, tent, or nearby indoor space works. I often run events during Bali's wet season by having a covered area on standby. Check the forecast and have your plan B confirmed before the event, not during the downpour.</p>
+        </div>
+
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Audio levels set wrong</h3>
+          <p style="font-size: 1rem;">If your phone volume is too low, guests crank their headphones to maximum and the music still sounds quiet. Too loud, and the audio distorts. The fix: set the audio source to 80-90% volume, then adjust the transmitter so a headphone at half volume sounds comfortably loud. Set this during your sound check, not after the first complaints.</p>
+        </div>
+
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Confused guests who give up</h3>
+          <p style="font-size: 1rem;">Many guests have never used silent disco headphones before. Without a 15-second briefing at the distribution table and visible channel signs, they stick to one channel or give up entirely. The fix is simple: one person at the table, clear signage, and a quick demo. That alone changes the entire energy of the event.</p>
+        </div>
+
+        <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; border-left: 4px solid #ef4444;">
+          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Not explaining the concept in your promotion</h3>
+          <p style="font-size: 1rem;">"Party with headphones" sounds strange to people who have never seen one. Include a one-line explanation and a photo or video of glowing headphones in action on your event page. Events that show the LED spectacle sell noticeably more tickets than ones that assume everyone already gets it.</p>
+        </div>
       </div>
-
-      <p style="max-width: 800px; margin: 2.5rem auto 0; font-size: 1rem; text-align: center;">Hosting a wellness experience? We have dedicated guides for <a href="/silent-disco-headphones-for-breathwork/" style="color: var(--purple-dark); font-weight: 600;">breathwork</a>, <a href="/silent-disco-headphones-for-meditation/" style="color: var(--purple-dark); font-weight: 600;">meditation</a>, <a href="/silent-disco-headphones-for-sound-baths/" style="color: var(--purple-dark); font-weight: 600;">sound baths</a>, <a href="/silent-disco-headphones-for-sound-healing/" style="color: var(--purple-dark); font-weight: 600;">sound healing</a>, <a href="/silent-disco-headphones-for-ecstatic-dance/" style="color: var(--purple-dark); font-weight: 600;">ecstatic dance</a>, and <a href="/silent-disco-headphones-for-wellness-events/" style="color: var(--purple-dark); font-weight: 600;">wellness events</a>.</p>
     </div>
   </section>
 
@@ -619,36 +637,42 @@
     <div class="container" style="max-width: 900px;">
       <h2>How Much Does a Silent Disco Cost?</h2>
 
-      <p style="margin-top: 2rem; font-size: 1rem;">One of the best things about the silent disco format is its cost efficiency compared to a traditional speaker-based event. According to <a href="https://www.thumbtack.com/p/local-dj-prices" style="color: var(--purple-dark); font-weight: 600;">Thumbtack's event pricing data</a>, a professional DJ and speaker setup for a 100-person event typically costs $500-2,000 USD per night costs that silent disco eliminates entirely. You eliminate speaker hire, sound engineer fees, and noise permit costs. Here is a full breakdown.</p>
+      <p style="margin-top: 2rem; font-size: 1rem;">One of the biggest advantages of the format is cost. You eliminate speaker hire, sound engineer fees, and noise permits. Here is a full breakdown.</p>
 
       <h3 style="margin-top: 2rem;">Equipment Costs (Buying)</h3>
 
       <div style="margin-top: 1.5rem; background: white; border-radius: var(--border-radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);">
         <div style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05);">
           <span style="font-weight: 600;">Silent Disco Headphones</span>
-          <span><strong>$39 USD</strong> per headset</span>
+          <span><strong>$45 USD</strong> per headset</span>
         </div>
         <div style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); background: var(--gray-light);">
           <span style="font-weight: 600;">Professional Transmitter</span>
-          <span><strong>$169 USD</strong> per transmitter</span>
+          <span><strong>$179 USD</strong> per transmitter</span>
         </div>
         <div style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05);">
-          <span style="font-weight: 600;">20 Headphones + 1 Transmitter</span>
-          <span><strong>$949 USD</strong></span>
+          <span style="font-weight: 600;">Charging Cable</span>
+          <span><strong>$19 USD</strong> (charges 16 headphones)</span>
         </div>
         <div style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05); background: var(--gray-light);">
-          <span style="font-weight: 600;">50 Headphones + 3 Transmitters</span>
-          <span><strong>$2,457 USD</strong></span>
+          <span style="font-weight: 600;">20 Headphones + 1 Transmitter + Cable</span>
+          <span><strong>$1,098 USD</strong></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.05);">
+          <span style="font-weight: 600;">50 Headphones + 3 Transmitters + Cable</span>
+          <span><strong>$2,806 USD</strong></span>
         </div>
         <div style="display: flex; justify-content: space-between; padding: 1rem 1.5rem;">
-          <span style="font-weight: 600;">100 Headphones + 3 Transmitters</span>
-          <span><strong>$4,407 USD</strong></span>
+          <span style="font-weight: 600;">100 Headphones + 3 Transmitters + Cable</span>
+          <span><strong>$5,056 USD</strong></span>
         </div>
       </div>
 
-      <h3 style="margin-top: 2.5rem;">Buying vs. Renting: The Real Maths</h3>
+      <p style="margin-top: 1rem; font-size: 1rem; padding: 1rem 1.5rem; background: linear-gradient(135deg, #5e17eb 0%, #8b5cf6 100%); border-radius: var(--border-radius-lg); color: white;"><strong>Current promo:</strong> Every order includes 2 free headsets on top of your paid quantity. Order 10 and receive 12. Order 50 and receive 52. Minimum order is 10 paid headsets.</p>
 
-      <p style="font-size: 1rem;">Renting silent disco headphones typically costs <strong>$10-25 USD per headset per event</strong>. Let us compare the two approaches for a 50-headphone setup.</p>
+      <h3 style="margin-top: 2.5rem;">Buying vs. Renting</h3>
+
+      <p style="font-size: 1rem;">Renting silent disco headphones typically costs <strong>$10-25 USD per headset per event</strong>. Here is the comparison for a 50-headphone setup.</p>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
         <!-- Renting -->
@@ -660,7 +684,7 @@
             <li style="padding: 0.4rem 0; color: var(--gray-dark);">+ Transmitter rental extra</li>
             <li style="padding: 0.4rem 0; color: var(--gray-dark);">+ Security deposit required</li>
             <li style="padding: 0.4rem 0; color: var(--gray-dark);">+ Availability not guaranteed</li>
-            <li style="padding: 0.4rem 0; color: var(--gray-dark);">+ Limited branding options</li>
+            <li style="padding: 0.4rem 0; color: var(--gray-dark);">+ No branding options</li>
           </ul>
           <p style="margin-top: 1rem; font-size: 1rem;"><strong>10 events = $5,000+ USD</strong></p>
         </div>
@@ -668,174 +692,168 @@
         <!-- Buying -->
         <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-md); border: 2px solid var(--purple-dark);">
           <h4 style="color: var(--purple-dark); margin-bottom: 1rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Buying 50 Headphones</h4>
-          <p style="font-size: 2rem; font-weight: 800; background: var(--gradient-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem;">$2,457 <span style="font-size: 0.9rem; font-weight: 400; -webkit-text-fill-color: var(--gray-medium);">USD one-time</span></p>
+          <p style="font-size: 2rem; font-weight: 800; background: var(--gradient-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem;">$2,806 <span style="font-size: 0.9rem; font-weight: 400; -webkit-text-fill-color: var(--gray-medium);">USD one-time</span></p>
           <ul style="list-style: none; font-size: 1rem;">
-            <li style="padding: 0.4rem 0; color: var(--gray-dark);">50 headphones + 3 transmitters</li>
+            <li style="padding: 0.4rem 0; color: var(--gray-dark);">50 headphones + 3 transmitters + cable</li>
+            <li style="padding: 0.4rem 0; color: var(--gray-dark);">+ 2 free headsets with every order</li>
             <li style="padding: 0.4rem 0; color: var(--gray-dark);">Use unlimited times</li>
-            <li style="padding: 0.4rem 0; color: var(--gray-dark);">Always available when you need them</li>
-            <li style="padding: 0.4rem 0; color: var(--gray-dark);">Custom branding available</li>
+            <li style="padding: 0.4rem 0; color: var(--gray-dark);">Custom logo free at 20+ headphones</li>
             <li style="padding: 0.4rem 0; color: var(--gray-dark);">Rent them out for extra income</li>
           </ul>
-          <p style="margin-top: 1rem; font-size: 1rem;"><strong>Break-even after ~4-5 events</strong></p>
+          <p style="margin-top: 1rem; font-size: 1rem;"><strong>Break-even after ~5 events</strong></p>
         </div>
       </div>
 
       <h3 style="margin-top: 2.5rem;">The ROI of Owning Your Equipment</h3>
 
-      <p style="font-size: 1rem;">If you plan to host silent discos regularly - even just once a month - buying your own equipment pays for itself within six months. After that, every event is essentially free from an equipment standpoint.</p>
+      <p style="font-size: 1rem;">If you host events regularly, buying pays for itself within months. After that, every event is essentially free from an equipment standpoint.</p>
 
-      <p style="font-size: 1rem;">Many of our customers also <strong>rent out their headphones to other event organisers</strong> when not using them. At $10-15 per headset per rental, a 50-headphone fleet can generate $500-750 per rental event. This turns your equipment investment into an active revenue stream.</p>
+      <p style="font-size: 1rem;">Many of our customers also <strong>rent out their headphones to other event organisers</strong> when not using them. At $10-15 per headset per rental, a 50-headphone fleet generates $500-750 per rental event. Your equipment investment becomes an active revenue stream.</p>
 
-      <p style="font-size: 1rem;">Want to see <a href="/#packages" style="color: var(--purple-dark); font-weight: 600;">pre-built package options</a>? We offer starter, professional, and enterprise bundles with volume pricing.</p>
+      <p style="font-size: 1rem;">Every order also includes the <strong>Scale App</strong> for free. It is a platform with playbooks for filling and scaling events from 15 to 150 people, built from my experience running weekly sessions in Bali since 2022.</p>
     </div>
   </section>
 
   <!-- ==================== -->
-  <!-- VENUE & LOGISTICS TIPS -->
+  <!-- VENUE & LOGISTICS -->
   <!-- ==================== -->
   <section class="section" style="background: white;">
     <div class="container" style="max-width: 900px;">
       <h2>Venue and Logistics Tips</h2>
 
-      <p style="margin-top: 2rem; font-size: 1rem;">Getting the venue and logistics right is what separates a smooth event from a stressful one. Here is what we have learned from running silent discos across every type of venue imaginable.</p>
+      <p style="margin-top: 2rem; font-size: 1rem;">These are the practical details that separate a smooth event from a stressful one.</p>
 
-      <!-- Indoor vs Outdoor -->
-      <h3 style="margin-top: 2rem;">Indoor vs. Outdoor Venues</h3>
+      <h3 style="margin-top: 2rem;">Indoor vs. Outdoor</h3>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
         <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem;">
           <h4 style="margin-bottom: 1rem;">Indoor Advantages</h4>
           <ul style="margin-left: 1.5rem; font-size: 1rem;">
-            <li style="margin-bottom: 0.5rem;">Weather-proof - no rain or wind concerns</li>
+            <li style="margin-bottom: 0.5rem;">Weather-proof, no rain or wind risk</li>
             <li style="margin-bottom: 0.5rem;">Easy access to power outlets</li>
-            <li style="margin-bottom: 0.5rem;">Controlled lighting for better LED visual effect</li>
+            <li style="margin-bottom: 0.5rem;">Controlled lighting makes LEDs glow brighter</li>
             <li style="margin-bottom: 0.5rem;">Defined space keeps guests together</li>
-            <li style="margin-bottom: 0.5rem;">Simpler logistics and setup</li>
           </ul>
         </div>
 
         <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem;">
           <h4 style="margin-bottom: 1rem;">Outdoor Advantages</h4>
           <ul style="margin-left: 1.5rem; font-size: 1rem;">
-            <li style="margin-bottom: 0.5rem;">Zero noise complaints - dance on a beach at midnight</li>
+            <li style="margin-bottom: 0.5rem;">Zero noise complaints at any hour</li>
             <li style="margin-bottom: 0.5rem;">Dramatic visual spectacle under the stars</li>
-            <li style="margin-bottom: 0.5rem;">No venue noise limits or curfews</li>
-            <li style="margin-bottom: 0.5rem;">More space for large crowds</li>
-            <li style="margin-bottom: 0.5rem;">Unique, memorable settings (beaches, rooftops, parks)</li>
+            <li style="margin-bottom: 0.5rem;">No venue curfews or noise limits</li>
+            <li style="margin-bottom: 0.5rem;">Unique settings (beaches, rooftops, parks)</li>
           </ul>
         </div>
       </div>
 
-      <!-- Power Requirements -->
-      <h3 style="margin-top: 2.5rem;">Power Requirements</h3>
-      <p style="font-size: 1rem;">Transmitters need a power source. For indoor venues, a standard wall outlet and an extension lead is all you need. For outdoor events, you have two options: run an extension cable from the nearest building or use a portable power station or generator. Our transmitters are rechargeable and draw minimal power, so even a small portable battery can keep them running for a full event. Always bring a backup power solution. We once ran a beach party in Canggu where the venue lost power mid-event - the portable battery pack saved the night.</p>
+      <h3 style="margin-top: 2.5rem;">Power</h3>
+      <p style="font-size: 1rem;">Transmitters need a power source. For indoor venues, a standard wall outlet and an extension lead is all you need. For outdoor events, run an extension cable from the nearest building or use a portable power station. The transmitters draw minimal power, so even a small portable battery keeps them running for a full event. Always bring a backup. I once ran a beach party in Canggu where the venue lost power mid-event. The portable battery pack saved the night.</p>
 
-      <!-- Noise Regulations -->
-      <h3 style="margin-top: 2.5rem;">Noise Regulations and Permits</h3>
-      <p style="font-size: 1rem;">This is one of the biggest reasons people choose silent disco in the first place. Since all audio goes through headphones, most venues and councils consider a silent disco to produce <strong>zero noise output</strong>. This aligns with guidelines from the <a href="https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss" style="color: var(--purple-dark); font-weight: 600;">World Health Organization</a>, which recommends keeping recreational noise exposure below 85 decibels a threshold silent disco headphones with individual volume control help listeners manage. This means you can often bypass noise restrictions, operate past curfews, and use venues that would never approve a traditional sound system. However, check with your local council if you are hosting a large-scale outdoor event, as crowd noise (talking, laughing, singing along) can still be a factor. In practice, we have never had a noise complaint at any of our silent disco events.</p>
+      <h3 style="margin-top: 2.5rem;">Noise Permits</h3>
+      <p style="font-size: 1rem;">This is one of the biggest reasons people choose silent disco. Since all audio goes through headphones, most venues and councils consider it <strong>zero noise output</strong>. You can often bypass noise restrictions, operate past curfews, and use venues that would never approve a traditional sound system. For large-scale outdoor events, check with your local council. Crowd noise from talking, laughing, and singing along can still be a factor. In practice, I have never had a noise complaint at any of my 200+ events.</p>
 
-      <!-- Insurance and Safety -->
-      <h3 style="margin-top: 2.5rem;">Insurance and Safety</h3>
-      <p style="font-size: 1rem;">For large public events, event insurance is wise regardless of format. A silent disco does not introduce any unique risks beyond a normal gathering - there are no heavy speaker stacks, no high-voltage sound systems, and no risk of hearing damage from excessive speaker volume. Each guest controls their own volume, which actually makes a silent disco <strong>safer for hearing health</strong> than most speaker-based events. The WHO's <a href="https://www.who.int/activities/making-listening-safe" style="color: var(--purple-dark); font-weight: 600;">Make Listening Safe initiative</a> identifies personal volume control as a key factor in preventing noise-induced hearing loss at entertainment events. For professional event operators, check that your public liability insurance covers the equipment and the event format.</p>
+      <h3 style="margin-top: 2.5rem;">Weather</h3>
+      <p style="font-size: 1rem;">The headphones are <strong>not weather resistant</strong>. If you are hosting outdoors, have a covered fallback area. A marquee, tent, or nearby indoor space works. Also consider wind. If it is extremely windy, headphones can be uncomfortable and signage blows away. Check the forecast and confirm your Plan B before event day.</p>
 
-      <!-- Weather Considerations -->
-      <h3 style="margin-top: 2.5rem;">Weather Considerations for Outdoor Events</h3>
-      <p style="font-size: 1rem;">Our headphones are built for event use but they are not waterproof. If you are hosting outdoors, have a backup plan for rain. A marquee, tent, or covered area protects equipment and guests. In Bali, we often run events during the wet season by having a covered fallback area ready. Also consider wind - if it is extremely windy, headphones can be uncomfortable and signage may blow away. Check the forecast and have contingencies in place.</p>
+      <h3 style="margin-top: 2.5rem;">Custom Branding</h3>
+      <p style="font-size: 1rem;">If you are building a silent disco business or hosting branded events, you can get a <strong>custom logo printed on the side panel</strong> of the headphones. This is included free at 20+ headphones, with no extra delivery time. You also get <strong>20+ custom LED colour options</strong> to match your brand. No other supplier offers this level of customisation.</p>
     </div>
   </section>
 
   <!-- ==================== -->
-  <!-- COMMON MISTAKES TO AVOID -->
+  <!-- SILENT DISCO FOR DIFFERENT EVENTS -->
   <!-- ==================== -->
   <section class="section" style="background: var(--gray-light);">
-    <div class="container" style="max-width: 900px;">
-      <h2>Common Mistakes to Avoid</h2>
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: var(--spacing-sm);">Works for Every Event Type</h2>
+      <p class="text-center" style="max-width: 700px; margin: 0 auto var(--spacing-lg); font-size: 1rem;">
+        The silent disco format adapts to virtually any event. Here are the most popular use cases.
+      </p>
 
-      <p style="margin-top: 2rem; font-size: 1rem;">After facilitating hundreds of silent disco events, we have seen every mistake in the book. Here are the ones that trip up first-time hosts most often - and how to avoid them.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <a href="/silent-disco-headphones-for-weddings/" style="text-decoration: none; color: inherit;">
+          <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Weddings</h3>
+            <p style="font-size: 1rem; color: var(--gray-dark);">Keep the reception going past noise curfews. The LED lights create magical photo moments. The 3-channel system lets different generations choose their music. I have seen silent disco receptions run until 3am without a single complaint.</p>
+            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the wedding guide &rarr;</span>
+          </div>
+        </a>
 
-      <div style="display: grid; gap: 1.5rem; margin-top: 2rem;">
-        <!-- Mistake 1 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">1. Not Having Enough Headphones</h3>
-          <p style="font-size: 1rem;">Running out of headphones means guests are left standing around watching others dance. This kills the vibe faster than anything. Always calculate your numbers carefully and have 10-15% extra as a buffer. It is better to have headphones left over than to turn guests away.</p>
-        </div>
+        <a href="/silent-disco-headphones-for-corporate-events/" style="text-decoration: none; color: inherit;">
+          <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Corporate Events</h3>
+            <p style="font-size: 1rem; color: var(--gray-dark);">Team building, conference after-parties, multi-language presentations, and breakout sessions. We have supplied equipment for AWS, IBM, Salesforce, and EPSON events. AV Hire Adelaide ordered 255 units.</p>
+            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the corporate guide &rarr;</span>
+          </div>
+        </a>
 
-        <!-- Mistake 2 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">2. Forgetting to Charge Headphones</h3>
-          <p style="font-size: 1rem;">This sounds obvious, but it happens more often than you would think. Charge every single headphone the day before your event. Our headphones deliver 10+ hours on a full charge, but if they are only half-charged, you are risking headphones dying mid-party. Set up a charging station and verify every unit hits 100% before packing them.</p>
-        </div>
+        <a href="/silent-disco-headphones-for-festivals/" style="text-decoration: none; color: inherit;">
+          <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Festivals</h3>
+            <p style="font-size: 1rem; color: var(--gray-dark);">Scale to hundreds of listeners with a single transmitter supporting 500+ headphones. No speaker hire, no sound engineer, no noise permits. Perfect for late-night festival stages and multi-day events.</p>
+            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the festival guide &rarr;</span>
+          </div>
+        </a>
 
-        <!-- Mistake 3 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">3. Poor Channel Planning</h3>
-          <p style="font-size: 1rem;">If all three channels play similar-sounding music, there is no reason to switch. Make each channel distinctly different. If red plays pop, green should not play soft rock - make it electronic, hip-hop, or something completely different. The variety is what drives engagement and makes channel-switching fun.</p>
-        </div>
+        <a href="/silent-disco-headphones-for-yoga-and-wellness/" style="text-decoration: none; color: inherit;">
+          <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Yoga and Wellness</h3>
+            <p style="font-size: 1rem; color: var(--gray-dark);">The on-ear design creates a private sound cocoon for each participant. Run breathwork, meditation, and yoga sessions in any environment, including shared spaces where speaker audio would be impractical.</p>
+            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the wellness guide &rarr;</span>
+          </div>
+        </a>
 
-        <!-- Mistake 4 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">4. Skipping the Sound Check</h3>
-          <p style="font-size: 1rem;">Never assume everything works because it worked last time. Test every headphone, every channel, every cable connection, and walk the full venue to check signal coverage. A 10-minute sound check saves you from a potentially disastrous start when 100 guests arrive and nothing works.</p>
-        </div>
+        <a href="/silent-disco-headphones-for-birthday-parties/" style="text-decoration: none; color: inherit;">
+          <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Birthday Parties</h3>
+            <p style="font-size: 1rem; color: var(--gray-dark);">A silent disco adds a unique, memorable twist to any birthday. Works in apartments, backyards, and rented spaces where noise is a concern. Guests of all ages love the channel-switching format.</p>
+            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the birthday guide &rarr;</span>
+          </div>
+        </a>
 
-        <!-- Mistake 5 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">5. No Signage or Instruction</h3>
-          <p style="font-size: 1rem;">Many guests have never used silent disco headphones before. Without clear channel signage and a brief explanation at the distribution point, guests get confused, stick to one channel, or give up. A 15-second briefing and visible colour-coded signs solve this entirely.</p>
-        </div>
-
-        <!-- Mistake 6 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">6. No Collection System for Headphones</h3>
-          <p style="font-size: 1rem;">At the end of the night, guests are tired, excited, or distracted. Without a clear collection point and a team member actively retrieving headphones, you will lose units. Set up a staffed return station near the exit and count every headphone. For larger events, consider a wristband or ticket exchange system.</p>
-        </div>
-
-        <!-- Mistake 7 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">7. Placing the Transmitter in a Corner</h3>
-          <p style="font-size: 1rem;">RF signal works best when the transmitter is positioned centrally. Placing it in a corner means one side of the venue gets strong signal while the other side may experience dropouts. Position transmitters in the middle of the space, ideally elevated (on a table or stage) for the best coverage.</p>
-        </div>
-
-        <!-- Mistake 8 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">8. Setting Audio Source Levels Wrong</h3>
-          <p style="font-size: 1rem;">If your phone or laptop volume is too low, guests crank their headphones to maximum and still complain the music is quiet. Too hot, and the audio distorts for everyone at once. Set each audio source to around 80-90% volume, then set the transmitter level so a headphone at half volume sounds comfortably loud. Do this during your sound check - not after the first complaints.</p>
-        </div>
-
-        <!-- Mistake 9 -->
-        <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); border-left: 4px solid #ef4444;">
-          <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">9. Not Explaining the Concept in Your Promotion</h3>
-          <p style="font-size: 1rem;">Many first-time guests have no idea what a silent disco is, and "party with headphones" can sound strange without context. Include a one-line explanation and a photo or video in your invitations and event pages. Events that show the LED headphones in action sell noticeably more tickets than ones that assume everyone already gets it.</p>
-        </div>
+        <a href="/silent-disco-headphones-for-guided-tours/" style="text-decoration: none; color: inherit;">
+          <div style="background: white; border-radius: var(--border-radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s; height: 100%;">
+            <h3 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--navy);">Guided Tours</h3>
+            <p style="font-size: 1rem; color: var(--gray-dark);">Museums, city tours, and campus walks. Guides speak naturally while every participant hears them perfectly, even in noisy outdoor environments. Multi-language tours run on separate channels.</p>
+            <span style="color: var(--purple-dark); font-weight: 600; font-size: 0.95rem;">Read the tour guide &rarr;</span>
+          </div>
+        </a>
       </div>
+
+      <p style="max-width: 800px; margin: 2.5rem auto 0; font-size: 1rem; text-align: center;">We also have dedicated guides for <a href="/silent-disco-headphones-for-breathwork/" style="color: var(--purple-dark); font-weight: 600;">breathwork</a>, <a href="/silent-disco-headphones-for-meditation/" style="color: var(--purple-dark); font-weight: 600;">meditation</a>, <a href="/silent-disco-headphones-for-sound-baths/" style="color: var(--purple-dark); font-weight: 600;">sound baths</a>, <a href="/silent-disco-headphones-for-ecstatic-dance/" style="color: var(--purple-dark); font-weight: 600;">ecstatic dance</a>, and <a href="/silent-disco-headphones-for-wellness-events/" style="color: var(--purple-dark); font-weight: 600;">wellness events</a>.</p>
     </div>
   </section>
 
   <!-- ==================== -->
-  <!-- SILENT DISCO CHECKLIST -->
+  <!-- CHECKLIST -->
   <!-- ==================== -->
   <section id="checklist" class="section" style="background: white;">
     <div class="container" style="max-width: 900px;">
       <h2 style="text-align: center; margin-bottom: var(--spacing-sm);">Silent Disco Hosting Checklist</h2>
       <p class="text-center" style="max-width: 600px; margin: 0 auto var(--spacing-lg); font-size: 1rem;">
-        Use this checklist to make sure nothing falls through the cracks. We use a version of this for every event we run.
+        I use a version of this for every event. Print it out or screenshot it.
       </p>
 
       <!-- 2-4 Weeks Before -->
       <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; margin-bottom: 1.5rem;">
-        <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">2-4 Weeks Before the Event</h3>
+        <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">2-4 Weeks Before</h3>
         <div style="display: grid; gap: 0.75rem;">
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Confirm venue booking and check power outlet locations</span>
+            <span>Confirm venue and check power outlet locations</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Calculate headphone quantity needed (guest count x coverage percentage)</span>
+            <span>Calculate headphone quantity (guest count x coverage ratio)</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Order or confirm equipment (headphones, transmitters, cables)</span>
+            <span>Order equipment: headphones, transmitters, charging cable ($19, charges 16 per plug)</span>
+          </label>
+          <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
+            <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
+            <span>Allow 7-14 days manufacturing + 7-14 days shipping</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
@@ -843,30 +861,30 @@
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Decide channel themes (genres, DJ battle, multi-language, etc.)</span>
+            <span>Decide channel themes (make each channel distinctly different)</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Design and print channel signage (colour-coded)</span>
+            <span>Design and print colour-coded channel signage</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Arrange staffing for headphone distribution and collection</span>
+            <span>Arrange staff for headphone distribution and collection</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Check weather forecast if outdoor (arrange backup plan)</span>
+            <span>If outdoor: check weather forecast and confirm rain backup plan</span>
           </label>
         </div>
       </div>
 
       <!-- Day Before -->
       <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; margin-bottom: 1.5rem;">
-        <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">Day Before the Event</h3>
+        <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">Day Before</h3>
         <div style="display: grid; gap: 0.75rem;">
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Charge ALL headphones to 100% and verify charge levels</span>
+            <span>Charge ALL headphones to 100% and verify each one</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
@@ -878,11 +896,11 @@
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Count total headphones and record the number</span>
+            <span>Count total headphones and write the number down</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Pack all cables (AUX, RCA, XLR), extension leads, and power boards</span>
+            <span>Pack cables (AUX, RCA, XLR), extension leads, power boards</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
@@ -890,46 +908,46 @@
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Brief DJ/MC on the 3-channel format and engagement strategies</span>
+            <span>Brief DJ/MC on the 3-channel format</span>
           </label>
         </div>
       </div>
 
       <!-- Event Day Setup -->
       <div style="background: var(--gray-light); border-radius: var(--border-radius-lg); padding: 2rem; margin-bottom: 1.5rem;">
-        <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">Event Day Setup (2+ Hours Before)</h3>
+        <h3 style="margin-bottom: 1.5rem; font-size: 1rem;">Event Day (2+ Hours Before)</h3>
         <div style="display: grid; gap: 0.75rem;">
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Set up transmitters in a central, elevated position</span>
+            <span>Set up transmitters centrally, elevated on a table or stage</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Connect all audio sources to transmitters and verify signal</span>
+            <span>Connect audio sources and verify signal on all channels</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Walk the full venue perimeter with a pair of headphones to test coverage</span>
+            <span>Walk the full venue perimeter with headphones to test coverage</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Set up the headphone distribution table near the entrance</span>
+            <span>Set audio source to 80-90%, adjust transmitter for comfortable half-volume listening</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Arrange headphones neatly on the distribution table (powered off to save battery)</span>
+            <span>Set up headphone distribution table near entrance</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Place channel signage at DJ booth, dance floor, and distribution point</span>
+            <span>Arrange headphones neatly, powered off to save battery</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Set up collection station near exit (for end of event)</span>
+            <span>Place channel signs at DJ booth, dance floor, and distribution point</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Do a final full sound check on all 3 channels</span>
+            <span>Set up collection station near exit</span>
           </label>
         </div>
       </div>
@@ -940,7 +958,7 @@
         <div style="display: grid; gap: 0.75rem;">
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Collect all headphones and count against your starting number</span>
+            <span>Collect all headphones and count against starting number</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
@@ -948,19 +966,19 @@
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Wipe down ear cushions and headbands with antibacterial cloth</span>
+            <span>Wipe down ear cushions with antibacterial cloth</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Pack equipment securely for transport</span>
+            <span>Pack equipment securely</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Note any damaged or malfunctioning units for repair or replacement</span>
+            <span>Note any damaged or malfunctioning units</span>
           </label>
           <label style="display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; cursor: pointer;">
             <input type="checkbox" style="margin-top: 0.25rem; width: 18px; height: 18px; flex-shrink: 0;">
-            <span>Charge all headphones for next use (store at full charge)</span>
+            <span>Charge all headphones for next use</span>
           </label>
         </div>
       </div>
@@ -972,17 +990,17 @@
   <!-- ==================== -->
   <section id="faq" class="faq section">
     <div class="container">
-      <h2>Frequently Asked Questions About Hosting a Silent Disco</h2>
+      <h2>Frequently Asked Questions</h2>
 
       <div class="faq-container">
         <div class="faq-item">
           <button class="faq-question">
-            <span>How many headphones do I need for a silent disco?</span>
+            <span>How many headphones do I need?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              For dance parties and social events, plan for 1 headphone per 2 guests (50-80% of your expected attendance). Not everyone uses headphones at the same time - some guests will be socialising, getting drinks, or taking breaks. For guided experiences like yoga, breathwork, or meditation, you need 1 headphone per participant since everyone participates simultaneously. For weddings, 50-70% of your guest list is usually enough. Always keep a few extra as spares.
+              For dance parties and social events, plan for 1 headphone per 2 guests (50-70% of expected attendance). Not everyone uses headphones at the same time. For guided experiences like yoga, breathwork, or meditation, you need 1 per participant since everyone listens simultaneously. For weddings, 50-70% of your guest list is enough. Always keep 10-15% extra as spares.
             </div>
           </div>
         </div>
@@ -994,7 +1012,7 @@
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              If you buy your own equipment, a starter setup of 20 headphones at $39 USD each plus one transmitter at $169 USD costs $949 USD total. Renting typically costs $10-25 USD per headset per event. Beyond equipment, budget for your venue, DJs or playlists, and basic signage. A silent disco is one of the most cost-effective event formats because you eliminate expensive speaker hire, sound engineers, and noise permit fees. The equipment pays for itself after roughly 3 events.
+              A starter setup of 20 headphones ($45 USD each), one transmitter ($179 USD), and a charging cable ($19 USD) costs $1,098 USD. Right now, every order includes 2 free headsets on top of your paid quantity. Renting typically costs $10-25 per headset per event. Buying pays for itself after about 3 events if you host regularly, because you eliminate ongoing rental fees, speaker hire, sound engineers, and noise permit costs.
             </div>
           </div>
         </div>
@@ -1006,91 +1024,67 @@
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              Yes, outdoor locations are some of the best venues for a silent disco. Beaches, parks, rooftops, gardens, and open fields all work perfectly. Since all audio goes through headphones, there are zero noise complaints. Our headphones have a 500m wireless range, so guests can spread across large outdoor areas while still hearing perfect audio. Just ensure your transmitters have access to power or use portable battery packs, and have a rain plan if the weather is uncertain.
+              Yes. Outdoor venues are some of the best locations. Beaches, parks, rooftops, and open fields all work perfectly. Since audio goes through headphones, there are zero noise complaints. The headphones have a 250m wireless range, so guests can spread across large areas. Make sure transmitters have power access and have a rain plan ready. The headphones are not weather resistant.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>Do I need a DJ for a silent disco?</span>
+            <span>Do I need a DJ?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              Not necessarily. You can run a silent disco with pre-made playlists from a phone or laptop connected to the transmitter. However, a live DJ adds energy, crowd interaction, and the ability to read the room and adapt the music in real time. For DJ battle formats, you will want 2-3 DJs competing across different channels. For yoga or guided sessions, a facilitator with a microphone replaces the DJ role. Even if you use playlists, having an MC who encourages channel switching and keeps energy high makes a noticeable difference.
+              No. You can run a silent disco with pre-made Spotify playlists from a phone connected to the transmitter. A live DJ adds energy and crowd interaction, but is not required. For DJ battle formats, you want 2-3 DJs competing across channels. For yoga or guided sessions, a facilitator with a microphone replaces the DJ entirely. Even with playlists, an MC who keeps energy high makes a noticeable difference.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>What equipment do I need for a silent disco?</span>
+            <span>What equipment do I need?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              At minimum, you need wireless silent disco headphones (one per guest or shared), at least one RF transmitter, an audio source (phone, laptop, or DJ mixer), and audio cables (AUX, RCA, or XLR). For a full 3-channel experience, you need three transmitters and three separate audio sources. We also recommend a charging rack, channel signage with colour-coding, a distribution table, extension leads, and spare cables. Check out our <a href="silent-disco-headphones.html" style="color: var(--purple-dark); font-weight: 600;">product page</a> for full equipment details and pricing.
+              At minimum: wireless silent disco headphones, at least 1 RF transmitter ($179 USD), a charging cable ($19 USD, charges 16 headphones per plug), an audio source (phone, laptop, or mixer), and audio cables (AUX, RCA, or XLR). For a full 3-channel experience, you need 3 transmitters and 3 audio sources. Also recommended: colour-coded channel signage, a distribution table, and extension leads.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>How long do the headphone batteries last?</span>
+            <span>How long do the batteries last?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              Our silent disco headphones provide 10+ hours of continuous playback on a single charge. This comfortably covers most events, from a 2-hour yoga session to an all-night dance party. We recommend fully charging all headphones the day before your event and verifying charge levels before packing. Charging takes approximately 2-3 hours for a full charge. For multi-day events, bring a charging station and rotate headphones between sessions.
+              10+ hours of continuous playback on a single charge. That covers everything from a 2-hour yoga session to an all-night dance party. Charge all headphones the day before your event and verify each one. A full charge takes about 2-3 hours. For multi-day events, bring charging cables and rotate headphones between sessions.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>Can I host a silent disco in an apartment or small venue?</span>
+            <span>How far do the headphones reach?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              Absolutely. Silent discos are perfect for small spaces because there is no sound bleed, no noise complaints from neighbours, and no need for bulky speaker equipment. You can host a silent disco in a living room, a small bar, a co-working space, or even a hotel room. The transmitter is compact, the headphones take up minimal space, and setup is quick. Some of the most memorable silent disco events we have seen were intimate house parties for 15-20 people.
+              250m wireless range from the transmitter. That is more than enough for most indoor and outdoor venues. Position the transmitter centrally and elevated for the best coverage. For very large events, you can add additional transmitters to extend range.
             </div>
           </div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>How do I handle headphone collection at the end of the event?</span>
+            <span>Do silent discos work for corporate events?</span>
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
             <div class="faq-answer-content">
-              Set up a clearly marked collection station near the exit. Assign a team member to collect headphones as guests leave. Count your headphones before and after the event so you know immediately if any are missing. For larger events, use a simple sign-out system, wristband exchange, or ticket swap to track headphones. Making an announcement 15-20 minutes before the event ends reminds guests to return their headphones. In our experience running 350+ events, having a visible, staffed collection point reduces lost headphones to near zero.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>What is the best music format for a silent disco?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-content">
-              The most popular format is three different genres across three channels, such as pop and chart hits on red, electronic and house on green, and throwback classics on blue. DJ battles where two or three DJs compete for listeners are also hugely engaging - the crowd can see who is winning by the proportion of LED colours on the dance floor. For non-music events, use one channel for guided audio and another for ambient music. The key is offering enough variety that every guest finds something they enjoy, while making each channel distinct enough that switching feels meaningful.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>Do silent discos work for corporate events and team building?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-content">
-              Yes. Silent discos are one of the most popular corporate team-building activities because they are inclusive, interactive, and memorable. The 3-channel system can be used for multi-language presentations, simultaneous breakout sessions, or a fun after-conference party. We have supplied equipment for events run by Amazon AWS, IBM, and EPSON. The format breaks down social barriers and gets people interacting in ways that traditional corporate events rarely achieve. It is also logistically simpler than setting up a full sound system in a conference venue.
+              Yes. Silent discos are one of the most popular corporate team-building activities because they are inclusive, interactive, and memorable. The 3-channel system works for multi-language presentations, simultaneous breakout sessions, or after-conference parties. We have supplied equipment for events run by AWS, IBM, Salesforce, and EPSON. AV Hire Adelaide ordered 255 units for conference use. The format breaks down social barriers in ways traditional corporate events rarely achieve.
             </div>
           </div>
         </div>
@@ -1104,12 +1098,13 @@
   <section class="section" style="background: linear-gradient(135deg, #5e17eb 0%, #8b5cf6 100%);">
     <div class="container" style="max-width: 700px; text-align: center;">
       <h2 style="color: white;">Ready to Host Your Silent Disco?</h2>
-      <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin-top: 1.5rem;">You have the knowledge. You have the checklist. Now all you need is the equipment. Whether you are hosting your first backyard party or scaling up a professional event operation, we are here to help you get started.</p>
+      <p style="color: rgba(255,255,255,0.9); font-size: 1rem; margin-top: 1.5rem;">You have the guide. You have the checklist. Now you need the equipment. Tell us your event size and we will put together a quote with the right package, shipping costs, and timeline.</p>
       <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="/#packages" class="btn btn-primary">Build Your Package</a>
+        <a href="/#packages" class="btn btn-primary">Get A Quote</a>
         <a href="support.html#contact" class="btn btn-outline" style="color: white; border-color: white;">Talk to Our Team</a>
       </div>
-      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-top: 1.5rem;">$39 USD per headset | $169 USD per transmitter | 1-year warranty | Worldwide shipping</p>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-top: 1.5rem;">$45 USD/headset | $179 USD/transmitter | $19 USD charging cable | 1-year warranty | Ships worldwide</p>
+      <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-top: 0.5rem;">Current promo: 2 free headsets with every order. Scale App included free.</p>
       <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 0.75rem;">We respond to every enquiry within 24 hours. Real event facilitators, not a call centre.</p>
     </div>
   </section>
