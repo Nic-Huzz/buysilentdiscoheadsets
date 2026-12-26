@@ -488,7 +488,7 @@
     </section>
 
     <!-- Scale: 20+ only -->
-    <section class="section-scale" id="scale-section" style="padding:3rem 0;display:none;">
+    <section class="section-scale" id="scale-section" style="padding:3rem 0;">
       <div style="background:linear-gradient(160deg, #0d0f18 0%, #131728 40%, #1a1535 100%);border-radius:20px;overflow:hidden;color:#fff;position:relative;">
         <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(94,23,235,0.15) 0%,transparent 70%);pointer-events:none;"></div>
         <div style="position:absolute;bottom:-60px;left:-60px;width:250px;height:250px;background:radial-gradient(circle,rgba(255,221,39,0.1) 0%,transparent 70%);pointer-events:none;"></div>
@@ -518,7 +518,7 @@
           </div>
         </div>
         <div class="scale-footer-pad" style="background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.05);padding:1rem 2.5rem;text-align:center;">
-          <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin:0;">Included with orders of 20+ headphones. No setup fee.</p>
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin:0;">Included with every order. No setup fee.</p>
         </div>
       </div>
     </section>
@@ -814,7 +814,7 @@ function selectPackage(n) {
   document.getElementById('free-label').innerHTML = pkg.free + 'x Premium Headphones <span class="unit-price">(Promo)</span>';
 
   document.getElementById('included-lights-item').style.display = pkg.lightsPrice === 0 ? '' : 'none';
-  document.getElementById('scale-section').style.display = pkg.paid >= 20 ? '' : 'none';
+  
   document.getElementById('included-adcredit-item').style.display = pkg.paid >= 20 ? '' : 'none';
   document.getElementById('adcredit-line').style.display = pkg.paid >= 20 ? '' : 'none';
   document.getElementById('shipping-value').textContent = pkg.shippingLabel;
