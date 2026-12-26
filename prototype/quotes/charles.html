@@ -808,7 +808,7 @@ function selectPackage(n) {
   document.getElementById('paid-value').textContent = '£' + pkg.headsetCost.toLocaleString();
   document.getElementById('free-label').innerHTML = pkg.free + 'x Premium Headphones <span class="unit-price">(Promo)</span>';
 
-  document.getElementById('included-lights-item').style.display = pkg.lightsPrice === 0 ? '' : 'none';
+  var el = document.getElementById('included-lights-item'); if (el) el.style.display = pkg.lightsPrice === 0 ? '' : 'none';
   
   
   
