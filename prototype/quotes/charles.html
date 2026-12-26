@@ -847,7 +847,8 @@ function selectPackage(n) {
 
   updateTotal();
   document.getElementById('roi-attendees').value = pkg.total;
-  calcROI();
+  updateTotal();
+calcROI();
 
   var msg = encodeURIComponent('Hi Nic, I\'d like to confirm my order for ' + pkg.total + ' headphones + 1 transmitter for my breathwork sessions');
   var waUrl = 'https://wa.me/61423220241?text=' + msg;
@@ -876,7 +877,8 @@ function updateTotal() {
   if (!pkg.shippingIncluded && pkg.shippingCost) { total += pkg.shippingCost; }
   document.getElementById('total-label').textContent = pkg.shippingIncluded ? 'Total' : 'Estimated Total';
   document.getElementById('quote-total').textContent = '£' + total.toLocaleString();
-  calcROI();
+  updateTotal();
+calcROI();
 }
 
 function calcROI() {
@@ -910,6 +912,7 @@ document.querySelectorAll('.addon-quote-check').forEach(function(cb) {
 document.getElementById('roi-ticket').addEventListener('input', calcROI);
 document.getElementById('roi-attendees').addEventListener('input', calcROI);
 
+updateTotal();
 calcROI();
 </script>
 </body>
