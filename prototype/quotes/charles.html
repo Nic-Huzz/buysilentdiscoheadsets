@@ -804,7 +804,7 @@ function selectPackage(n) {
 
   document.getElementById('hero-subtitle').textContent = pkg.total + ' Headphones + 1 Transmitter, United Kingdom';
   document.getElementById('included-headphones').textContent = pkg.total + ' Headphones (' + pkg.paid + ' paid + ' + pkg.free + ' free promo)';
-  document.getElementById('paid-label').innerHTML = pkg.paid + 'x Premium Headphones <span class="unit-price">($45 each)</span>';
+  document.getElementById('paid-label').innerHTML = pkg.paid + 'x Premium Headphones <span class="unit-price">(£35 each)</span>';
   document.getElementById('paid-value').textContent = '£' + pkg.headsetCost.toLocaleString();
   document.getElementById('free-label').innerHTML = pkg.free + 'x Premium Headphones <span class="unit-price">(Promo)</span>';
 
@@ -824,7 +824,7 @@ function selectPackage(n) {
     logoLine.querySelector('.label').style.cursor = 'default';
   } else {
     logoCb.disabled = false; logoCb.style.display = '';
-    logoPrice.textContent = '+$' + pkg.logoPrice; logoPrice.style.color = '';
+    logoPrice.textContent = '+£' + pkg.logoPrice; logoPrice.style.color = '';
     logoPrice.style.opacity = logoCb.checked ? '1' : '0.4';
     logoLine.querySelector('.label').style.cursor = 'pointer';
   }
@@ -839,7 +839,7 @@ function selectPackage(n) {
     lightsLine.querySelector('.label').style.cursor = 'default';
   } else {
     lightsCb.disabled = false; lightsCb.style.display = '';
-    lightsPrice.textContent = '+$' + pkg.lightsPrice; lightsPrice.style.color = '';
+    lightsPrice.textContent = '+£' + pkg.lightsPrice; lightsPrice.style.color = '';
     lightsPrice.style.opacity = lightsCb.checked ? '1' : '0.4';
     lightsLine.querySelector('.label').style.cursor = 'pointer';
   }
