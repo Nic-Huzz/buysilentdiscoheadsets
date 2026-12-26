@@ -526,6 +526,7 @@
     <!-- What's included -->
     <section class="included">
       <h2 class="section-heading">What's Included</h2>
+      <p style="text-align:center;font-size:0.85rem;color:var(--gray-medium);margin-bottom:1.5rem;margin-top:-1rem;">With every order</p>
       <div class="included-grid">
         <div class="included-item">
           <span class="icon">🎧</span>
@@ -555,13 +556,24 @@
           <span class="icon">🚀</span>
           <p><strong id="included-scale">1 Month Free Access to Scale App</strong> Your desktop companion for experience creators. Plan events, build offers, and grow your audience.</p>
         </div>
-        <div class="included-item" id="included-lights-item" style="display:none;">
+      </div>
+      <p style="text-align:center;font-size:0.85rem;color:var(--purple-dark);font-weight:600;margin:2rem 0 1rem;">Upgrade to 20+ headphones to also get</p>
+      <div class="included-grid">
+        <div class="included-item" style="border:1px solid rgba(94,23,235,0.15);background:rgba(94,23,235,0.03);">
+          <span class="icon">🚚</span>
+          <p><strong>Free Shipping</strong> Air DDP (door to door, customs included) anywhere in the world.</p>
+        </div>
+        <div class="included-item" style="border:1px solid rgba(94,23,235,0.15);background:rgba(94,23,235,0.03);">
+          <span class="icon">🏷️</span>
+          <p><strong>Custom Logo</strong> Your logo printed on the side panel of every headphone. Free at 20+.</p>
+        </div>
+        <div class="included-item" style="border:1px solid rgba(94,23,235,0.15);background:rgba(94,23,235,0.03);">
           <span class="icon">🎨</span>
           <p><strong>Custom Light Colours</strong> Match your brand colours across all 3 LED channels. Free.</p>
         </div>
-        <div class="included-item" id="included-adcredit-item" style="display:none;">
+        <div class="included-item" style="border:1px solid rgba(94,23,235,0.15);background:rgba(94,23,235,0.03);">
           <span class="icon">📣</span>
-          <p><strong>$100 Meta Ad Credit</strong> We create and fund your first Meta ad campaign. You fill your event, we cover the ads.</p>
+          <p><strong>$100 Meta Ad Credit</strong> We create and fund your first Meta ad campaign.</p>
         </div>
       </div>
     </section>
@@ -578,7 +590,7 @@
           <div class="promo-tag">2 free headphones included</div>
           <div class="package-price">
             $971
-            <span class="before-shipping">inc. $100 shipping (TBC)</span>
+            <span class="before-shipping">inc. $98 shipping</span>
           </div>
         </div>
         <div class="package-option" data-pkg="22" onclick="selectPackage(22)">
@@ -587,8 +599,7 @@
           <span class="package-label">22 Headphones</span>
           <div class="package-breakdown">20 paid + 2 free promo</div>
           <div class="promo-tag">2 free headphones included</div>
-          
-          <div class="package-price">
+                    <div class="package-price">
             $1,098
             <span class="before-shipping">inc. shipping</span>
           </div>
@@ -621,7 +632,7 @@
       </div>
       <div class="line-item">
         <span class="label">Shipping to United Kingdom</span>
-        <span class="value" id="shipping-value">£76 ($98)</span>
+        <span class="value" id="shipping-value">$98</span>
       </div>
       <div class="line-item" id="lights-line">
         <label class="label" style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
@@ -645,7 +656,7 @@
         <span class="label" id="total-label">Estimated Total</span>
         <span class="value" id="quote-total">$971</span>
       </div>
-      <p class="shipping-note">Shipping via air DDP (all customs and duties included, door to door). Typical delivery to the United Kingdom is 2-3 weeks from order confirmation. We'll confirm the exact shipping cost before payment.</p>
+      <p class="shipping-note">Shipping via air DDP (all customs and duties included, door to door). Typical delivery to United Kingdom is 2-3 weeks from order confirmation. We'll confirm the exact shipping cost before payment.</p>
     </div>
 
     <!-- ROI Calculator -->
@@ -735,7 +746,7 @@
           <div class="timeline-body">
             <div class="timeline-days">5 - 8 days</div>
             <h3>Shipping via Air DDP</h3>
-            <p>Full tracking provided. Shipped direct to your door in the United Kingdom. All customs and duties included.</p>
+            <p>Full tracking provided. Shipped direct to your door in United Kingdom. All customs and duties included.</p>
           </div>
         </div>
         <div class="timeline-step">
@@ -793,7 +804,7 @@
 
 <script>
 var packages = {
-  17: { total: 17, paid: 15, free: 2, headsetCost: 675, equipmentTotal: 873, shippingIncluded: false, shippingLabel: '£76 ($98)', shippingCost: 98, logoPrice: 150, lightsPrice: 50 },
+  17: { total: 17, paid: 15, free: 2, headsetCost: 675, equipmentTotal: 873, shippingIncluded: false, shippingLabel: '$98', shippingCost: 98, logoPrice: 150, lightsPrice: 50 },
   22: { total: 22, paid: 20, free: 2, headsetCost: 900, equipmentTotal: 1098, shippingIncluded: true, shippingLabel: 'Included', logoPrice: 0, lightsPrice: 0 }
 };
 
