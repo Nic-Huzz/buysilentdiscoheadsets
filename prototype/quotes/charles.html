@@ -823,7 +823,7 @@ function selectPackage(n) {
     logoPrice.textContent = 'Included'; logoPrice.style.opacity = '1'; logoPrice.style.color = '#16a34a';
     logoLine.querySelector('.label').style.cursor = 'default';
   } else {
-    logoCb.disabled = false; logoCb.style.display = '';
+    logoCb.disabled = false; logoCb.checked = true; logoCb.style.display = '';
     logoPrice.textContent = '+£' + pkg.logoPrice; logoPrice.style.color = '';
     logoPrice.style.opacity = logoCb.checked ? '1' : '0.4';
     logoLine.querySelector('.label').style.cursor = 'pointer';
@@ -838,7 +838,7 @@ function selectPackage(n) {
     lightsPrice.textContent = 'Included'; lightsPrice.style.opacity = '1'; lightsPrice.style.color = '#16a34a';
     lightsLine.querySelector('.label').style.cursor = 'default';
   } else {
-    lightsCb.disabled = false; lightsCb.style.display = '';
+    lightsCb.disabled = false; lightsCb.checked = true; lightsCb.style.display = '';
     lightsPrice.textContent = '+£' + pkg.lightsPrice; lightsPrice.style.color = '';
     lightsPrice.style.opacity = lightsCb.checked ? '1' : '0.4';
     lightsLine.querySelector('.label').style.cursor = 'pointer';
