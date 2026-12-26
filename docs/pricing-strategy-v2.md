@@ -99,9 +99,10 @@ Cut from 17 sections to 12. Removed: Story Timeline, Definition snippet.
 ## Cost Basis (for margin reference)
 
 - Headset cost: $17 USD
-- Transmitter cost: $75 USD
+- Transmitter cost: $85 USD
 - Charging cable cost: $16 USD
-- Custom logo cost: $100 USD per design
+- Custom logo cost: $100 USD per design (one-time)
+- Custom LED lights cost: $0.50 USD per headset
 
 ### Margins at $49
 
